@@ -342,7 +342,7 @@
     .cart-item-info { flex: 1; }
     .cart-item-info h4 { font-size: 15px; margin-bottom: 4px; }
     .cart-item-info .item-price { color: var(--red-dark); font-weight: 700; font-size: 14px; }
-    .cart-item-info .item-price.free { color: var(--green); }
+    .cart-item-info .item-gift-note { color: var(--green-dark); font-size: 12px; font-weight: 600; margin-top: 4px; background: var(--green-soft); border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 6px; display: inline-block; }
     .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .qty-btn { width: 24px; height: 24px; border-radius: 4px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .qty-btn:hover { background: var(--red-soft); border-color: var(--red); color: var(--red); }
@@ -964,13 +964,13 @@
         cart.forEach((item, index) => {
           total += item.price * item.quantity;
           count += item.quantity;
-          const isFree = item.price === 0;
           cartItemsDiv.innerHTML += `
             <div class="cart-item">
               <img src="${item.image}" alt="${item.name}">
               <div class="cart-item-info">
                 <h4>${item.name}</h4>
-                <div class="item-price ${isFree ? 'free' : ''}">${isFree ? 'FREE (0 EGP)' : item.price + ' EGP each'}</div>
+                ${item.gift ? `<div class="item-gift-note">🎁 ${item.gift}</div>` : ''}
+                <div class="item-price">${item.price} EGP each</div>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
                   <span class="qty-display">${item.quantity}</span>
@@ -988,37 +988,29 @@
       localStorage.setItem('violetaCart', JSON.stringify(cart));
     }
 
-    function addToCart(name, price, image) {
-      const existingItem = cart.find(item => item.name === name);
+    function addToCart(name, price, image, gift) {
+      const existingItem = cart.find(item => item.name === name && item.gift === gift);
       if (existingItem) {
         existingItem.quantity += 1;
       } else {
-        cart.push({ name, price, image, quantity: 1 });
+        cart.push({ name, price, image, quantity: 1, gift: gift || null });
       }
       updateCartUI();
       document.getElementById('cart-drawer').classList.add('open');
       document.getElementById('overlay').classList.add('open');
     }
 
-    // Add diffuser (1250 EGP) + selected free candle (0 EGP)
+    // Add diffuser (1250 EGP) with FREE candle included inside the same item
     function addDiffuserToCart() {
       const selectedScent = document.querySelector('input[name="diffuserScent"]:checked');
       const selectedFree = document.querySelector('input[name="freeCandleScent"]:checked');
       const scent = selectedScent ? selectedScent.value : 'Lavender';
       const freeScent = selectedFree ? selectedFree.value : 'OUD';
 
-      const candleImages = {
-        'OUD': 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg',
-        'LAVENDER': 'https://i.postimg.cc/YSRR50M7/image-317.jpg',
-        'JASMINE': 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg',
-        'MISK': 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg'
-      };
+      const name = `Reed Diffuser — ${scent} Scent (90% Natural Oils)`;
+      const gift = `FREE 250g ${freeScent} Candle included`;
 
-      // Add diffuser
-      addToCart(`Reed Diffuser — ${scent} Scent (90% Natural Oils)`, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg');
-
-      // Add free candle
-      addToCart(`FREE 250g ${freeScent} Candle (Gift with Diffuser)`, 0, candleImages[freeScent] || candleImages['OUD']);
+      addToCart(name, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg', gift);
     }
 
     // Add bundle + free delivery
@@ -1059,12 +1051,11 @@
       cart.forEach(item => {
         const lineTotal = item.price * item.quantity;
         total += lineTotal;
-        if (item.price === 0) {
-          message += `🎁 *${item.quantity}x ${item.name}* — FREE\n`;
-        } else {
-          message += `🕯️ *${item.quantity}x ${item.name}* (${item.price} EGP each = ${lineTotal} EGP)\n`;
-          if (item.name.toLowerCase().includes('bundle')) hasBundle = true;
+        message += `🕯️ *${item.quantity}x ${item.name}* (${item.price} EGP each = ${lineTotal} EGP)\n`;
+        if (item.gift) {
+          message += `   🎁 ${item.gift}\n`;
         }
+        if (item.name.toLowerCase().includes('bundle')) hasBundle = true;
       });
 
       message += `\n*Total: ${total.toFixed(0)} EGP*\n`;
