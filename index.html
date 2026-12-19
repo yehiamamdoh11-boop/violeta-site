@@ -946,8 +946,46 @@
 
   <script>
     const myPhoneNumber = "201557285559"; 
+    const CART_VERSION = "v3-combined-diffuser-gift";
 
-    let cart = JSON.parse(localStorage.getItem('violetaCart')) || [];
+    // Load cart and auto-clean old broken 0 EGP gift lines from previous versions
+    function loadAndCleanCart() {
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem('violetaCart')) || [];
+      } catch(e) {
+        saved = [];
+      }
+
+      // Remove any standalone 0 EGP / "FREE ... Candle" lines that came from the old glitch
+      const cleaned = [];
+      const orphanFreeCandles = [];
+
+      saved.forEach(item => {
+        const name = (item.name || '').toLowerCase();
+        const isOldFreeCandle = item.price === 0 || name.startsWith('free 250g');
+        if (isOldFreeCandle) {
+          orphanFreeCandles.push(item);
+        } else {
+          cleaned.push(item);
+        }
+      });
+
+      // If there was an orphan free candle and a diffuser in the old cart, attach the gift note to the diffuser
+      if (orphanFreeCandles.length > 0) {
+        const diffuserItem = cleaned.find(i => (i.name || '').toLowerCase().includes('reed diffuser'));
+        if (diffuserItem && !diffuserItem.gift) {
+          const freeName = orphanFreeCandles[0].name.replace(' (Gift with Diffuser)', '').trim();
+          diffuserItem.gift = `${freeName} included`;
+        }
+      }
+
+      cart = cleaned;
+      localStorage.setItem('violetaCart', JSON.stringify(cart));
+    }
+
+    let cart = [];
+    loadAndCleanCart();
 
     function updateCartUI() {
       const cartItemsDiv = document.getElementById('cart-items');
@@ -989,7 +1027,7 @@
     }
 
     function addToCart(name, price, image, gift) {
-      const existingItem = cart.find(item => item.name === name && item.gift === gift);
+      const existingItem = cart.find(item => item.name === name && (item.gift || null) === (gift || null));
       if (existingItem) {
         existingItem.quantity += 1;
       } else {
@@ -1000,7 +1038,7 @@
       document.getElementById('overlay').classList.add('open');
     }
 
-    // Add diffuser (1250 EGP) with FREE candle included inside the same item
+    // Add diffuser (1250 EGP) + FREE candle attached inside the same item
     function addDiffuserToCart() {
       const selectedScent = document.querySelector('input[name="diffuserScent"]:checked');
       const selectedFree = document.querySelector('input[name="freeCandleScent"]:checked');
@@ -1013,7 +1051,7 @@
       addToCart(name, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg', gift);
     }
 
-    // Add bundle + free delivery
+    // Add bundle + free delivery note
     function addBundleToCart(name, price, image) {
       addToCart(name + ' — 🚚 FREE DELIVERY', price, image);
     }
@@ -1223,6 +1261,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      loadAndCleanCart(); // run cleanup again on DOM ready
       showPage('home');
       updateCartUI();
       loadReviews();
