@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Violeta for Decor — Handcrafted Candles</title>
+  <title>Violeta for Decor — Handcrafted Christmas Candles</title>
   <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/kgPZZSwX/518487079-17953151486987420-3960081446019770924-n.jpg">
   <link rel="apple-touch-icon" href="https://i.postimg.cc/kgPZZSwX/518487079-17953151486987420-3960081446019770924-n.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,20 +12,31 @@
   
   <style>
     :root {
-      --violet: #7c3aed;
-      --violet-dark: #5b21b6;
-      --violet-light: #ede9fe;
-      --violet-soft: #f5f3ff;
-      --lavender: #c4b5fd;
-      --text: #1e1b2e;
-      --muted: #6b6478;
-      --bg: #ffffff;
-      --border: #e9e4f5;
+      /* Christmas palette */
+      --red: #b91c1c;
+      --red-dark: #7f1d1d;
+      --red-soft: #fef2f2;
+      --green: #166534;
+      --green-dark: #14532d;
+      --green-soft: #f0fdf4;
+      --gold: #b8860b;
+      --gold-light: #f5d67b;
+      --cream: #fffaf2;
+      --text: #2a1a1a;
+      --muted: #7a6a62;
+      --bg: #fffaf2;
+      --border: #f0e2d2;
       --radius: 16px;
-      --sale: #e11d48;
-      --sale-soft: #ffe4e6;
-      --save: #059669;
-      --save-soft: #d1fae5;
+      --sale: #b91c1c;
+      --sale-soft: #fee2e2;
+      --save: #166534;
+      --save-soft: #dcfce7;
+      /* Back-compat aliases */
+      --violet: var(--red);
+      --violet-dark: var(--red-dark);
+      --violet-light: #fee2e2;
+      --violet-soft: #fff5ef;
+      --lavender: #f5d67b;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -35,6 +46,7 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      position: relative;
     }
     h1, h2, h3, .serif {
       font-family: 'Playfair Display', Georgia, serif;
@@ -42,109 +54,137 @@
       letter-spacing: -0.01em;
     }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    
-    header { position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; }
+
+    /* ---------- SNOWFALL ---------- */
+    .snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 500;
+      overflow: hidden;
+    }
+    .snow span {
+      position: absolute;
+      top: -10px;
+      color: #fff;
+      font-size: 14px;
+      opacity: 0.85;
+      text-shadow: 0 0 6px rgba(255,255,255,0.8);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+      100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snow { display: none; }
+    }
+
+    header { position: sticky; top: 0; background: rgba(255, 250, 242, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); cursor: pointer; }
-    .logo-mark { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0; }
+    .logo-mark { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0; box-shadow: 0 0 0 2px var(--gold-light); }
     .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
     .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px; line-height: 1.1; }
-    .logo-text small { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--violet); margin-top: 2px; }
+    .logo-text small { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-top: 2px; }
     nav { display: flex; align-items: center; gap: 30px; }
     .nav-link { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; transition: color 0.2s; cursor: pointer; background: none; border: none; font-family: inherit; }
-    .nav-link:hover { color: var(--violet); }
-    .nav-link.active { color: var(--violet); font-weight: 600; }
-    .cart-btn { background: var(--violet-soft); color: var(--violet-dark); padding: 10px 20px; border-radius: 100px; font-weight: 600; border: none; cursor: pointer; font-family: inherit; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: background 0.2s; }
-    .cart-btn:hover { background: var(--violet); color: #fff; }
-    .cart-count { background: var(--violet); color: #fff; font-size: 12px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-    .cart-btn:hover .cart-count { background: #fff; color: var(--violet); }
+    .nav-link:hover { color: var(--red); }
+    .nav-link.active { color: var(--red); font-weight: 600; }
+    .cart-btn { background: var(--red-soft); color: var(--red-dark); padding: 10px 20px; border-radius: 100px; font-weight: 600; border: none; cursor: pointer; font-family: inherit; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: background 0.2s, color 0.2s; }
+    .cart-btn:hover { background: var(--red); color: #fff; }
+    .cart-count { background: var(--red); color: #fff; font-size: 12px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .cart-btn:hover .cart-count { background: #fff; color: var(--red); }
 
     .page-section { display: none; animation: fadeIn 0.4s ease; }
     .page-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     
-    .hero { padding: 96px 0 80px; background: radial-gradient(circle at 85% 20%, rgba(196, 181, 253, 0.35), transparent 45%), radial-gradient(circle at 10% 80%, rgba(237, 233, 254, 0.7), transparent 50%), var(--bg); }
-    .hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--violet-soft); border: 1px solid var(--border); color: var(--violet-dark); font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 100px; margin-bottom: 24px; }
-    .hero-badge span { width: 7px; height: 7px; background: var(--violet); border-radius: 50%; }
+    .hero { padding: 96px 0 80px; background: radial-gradient(circle at 85% 20%, rgba(245, 214, 123, 0.35), transparent 45%), radial-gradient(circle at 10% 80%, rgba(254, 226, 226, 0.7), transparent 50%), var(--bg); position: relative; overflow: hidden; }
+    .hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; position: relative; z-index: 1; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); color: var(--green); font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 100px; margin-bottom: 24px; }
+    .hero-badge span { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
     .hero h1 { font-size: clamp(38px, 5.5vw, 60px); line-height: 1.08; margin-bottom: 22px; }
-    .hero h1 em { font-style: normal; color: var(--violet); }
+    .hero h1 em { font-style: normal; color: var(--red); }
     .hero p { font-size: 17.5px; color: var(--muted); max-width: 480px; margin-bottom: 34px; }
     .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--violet); color: #fff; font-weight: 600; font-size: 15.5px; padding: 15px 30px; border-radius: 100px; text-decoration: none; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; box-shadow: 0 6px 18px rgba(124, 58, 237, 0.25); cursor: pointer; border: none; font-family: inherit; }
-    .btn-primary:hover { background: var(--violet-dark); box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35); }
-    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; font-size: 15.5px; padding: 15px 20px; text-decoration: none; border-radius: 100px; transition: color 0.2s, background 0.2s; cursor: pointer; border: none; font-family: inherit; background: transparent; }
-    .btn-ghost:hover { color: var(--violet); background: var(--violet-soft); }
-    .hero-visual { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 48px -16px rgba(91, 33, 182, 0.25); aspect-ratio: 4 / 5; cursor: pointer; transition: transform 0.2s; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; font-weight: 600; font-size: 15.5px; padding: 15px 30px; border-radius: 100px; text-decoration: none; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; box-shadow: 0 6px 18px rgba(185, 28, 28, 0.25); cursor: pointer; border: none; font-family: inherit; }
+    .btn-primary:hover { background: var(--red-dark); box-shadow: 0 8px 24px rgba(185, 28, 28, 0.35); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--green-dark); font-weight: 600; font-size: 15.5px; padding: 15px 20px; text-decoration: none; border-radius: 100px; transition: color 0.2s, background 0.2s; cursor: pointer; border: none; font-family: inherit; background: transparent; }
+    .btn-ghost:hover { color: var(--green); background: var(--green-soft); }
+    .hero-visual { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 48px -16px rgba(127, 29, 29, 0.3); aspect-ratio: 4 / 5; cursor: pointer; transition: transform 0.2s; border: 3px solid #fff; }
     .hero-visual:hover { transform: scale(1.02); }
     .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-sale-ribbon { position: absolute; top: 18px; left: 18px; background: var(--sale); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; border-radius: 100px; z-index: 2; box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35); }
-    
+    .hero-sale-ribbon { position: absolute; top: 18px; left: 18px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; border-radius: 100px; z-index: 2; box-shadow: 0 8px 20px rgba(22, 101, 52, 0.35); }
+    .hero-snow-ornament { position: absolute; top: -20px; right: -20px; font-size: 140px; opacity: 0.12; color: var(--red); pointer-events: none; }
+
     .trust-strip { padding: 32px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #fff; }
     .trust-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
     .trust-item { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; font-weight: 500; }
-    .trust-item svg { width: 18px; height: 18px; stroke: var(--violet); stroke-width: 2; fill: none; flex-shrink: 0; }
+    .trust-item svg { width: 18px; height: 18px; stroke: var(--green); stroke-width: 2; fill: none; flex-shrink: 0; }
     
     section { padding: 88px 0; }
     .section-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
-    .section-label { display: inline-block; color: var(--violet); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
+    .section-label { display: inline-block; color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
     .section-head h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; margin-bottom: 14px; }
     .section-head p { color: var(--muted); font-size: 16.5px; }
 
-    /* ---- LIMITED TIME OFFER STRIP ---- */
-    .offer-strip { background: linear-gradient(135deg, #fff1f2, #ffe4e6 55%, #fecdd3); border-bottom: 1px solid #fecdd3; }
+    /* ---- CHRISTMAS OFFER STRIP ---- */
+    .offer-strip { background: linear-gradient(135deg, #fff1f1, #fde2e2 55%, #f7c9c9); border-bottom: 1px solid #f0c0c0; }
     .offer-strip-inner { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; padding: 18px 0; text-align: center; }
-    .offer-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--sale); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 14px; border-radius: 100px; box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28); }
-    .offer-pill svg { width: 15px; height: 15px; fill: currentColor; }
-    .offer-copy { font-size: 16px; font-weight: 600; color: #881337; }
-    .offer-copy strong { color: var(--sale); font-size: 18px; }
+    .offer-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 14px; border-radius: 100px; box-shadow: 0 6px 16px rgba(22, 101, 52, 0.28); }
+    .offer-copy { font-size: 16px; font-weight: 600; color: #7f1d1d; }
+    .offer-copy strong { color: var(--red); font-size: 18px; }
     .offer-copy s { color: #9f8a8f; font-weight: 500; }
-    .offer-countdown { font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #fecdd3; color: #9f1239; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 100px; }
+    .offer-countdown { font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #f0c0c0; color: #9f1239; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 100px; }
     
     /* ---- BUNDLE BANNER ---- */
     .bundle-wrap { padding-top: 40px; }
-    .bundle-card { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 0; background: #fff; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(91, 33, 182, 0.28); }
-    .bundle-visual { position: relative; background: linear-gradient(150deg, var(--violet-dark), var(--violet) 55%, #a78bfa); display: flex; align-items: center; justify-content: center; padding: 40px; min-height: 280px; }
+    .bundle-card { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 0; background: #fff; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(127, 29, 29, 0.28); }
+    .bundle-visual { position: relative; background: linear-gradient(150deg, var(--green-dark), var(--green) 55%, #4d9a5f); display: flex; align-items: center; justify-content: center; padding: 40px; min-height: 280px; }
     .bundle-visual::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, rgba(255,255,255,0.18), transparent 55%); }
     .bundle-stack { position: relative; display: flex; gap: 14px; z-index: 1; }
     .bundle-stack img { width: 92px; height: 92px; object-fit: cover; border-radius: 14px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 28px rgba(0,0,0,0.22); background: #fff; }
     .bundle-stack img:nth-child(1) { transform: rotate(-6deg) translateY(6px); }
     .bundle-stack img:nth-child(2) { transform: rotate(3deg) translateY(-6px); z-index: 2; }
     .bundle-stack img:nth-child(3) { transform: rotate(-2deg) translateY(8px); }
-    .bundle-save-badge { position: absolute; top: 20px; right: 20px; z-index: 2; background: #fff; color: var(--save); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; padding: 9px 16px; border-radius: 100px; box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
+    .bundle-save-badge { position: absolute; top: 20px; right: 20px; z-index: 2; background: #fff; color: var(--green); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; padding: 9px 16px; border-radius: 100px; box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
     .bundle-body { padding: 36px 36px 38px; display: flex; flex-direction: column; }
     .bundle-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; background: var(--save-soft); color: var(--save); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 14px; }
     .bundle-body h3 { font-size: 28px; line-height: 1.15; margin-bottom: 10px; }
     .bundle-body > p { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
     .bundle-includes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-    .bundle-chip { background: var(--violet-soft); border: 1px solid var(--border); color: var(--violet-dark); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 100px; }
+    .bundle-chip { background: var(--red-soft); border: 1px solid var(--border); color: var(--red-dark); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 100px; }
     .bundle-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 20px; border-top: 1px dashed var(--border); margin-top: auto; }
     .bundle-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .bundle-price .now { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: var(--violet-dark); line-height: 1; }
+    .bundle-price .now { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: var(--red-dark); line-height: 1; }
     .bundle-price .was { font-size: 17px; color: #9f8a8f; text-decoration: line-through; font-weight: 500; }
     .bundle-price small { display: block; width: 100%; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
-    .btn-bundle { display: inline-flex; align-items: center; gap: 8px; background: var(--violet); color: #fff; font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3); white-space: nowrap; }
-    .btn-bundle:hover { background: var(--violet-dark); box-shadow: 0 10px 26px rgba(124, 58, 237, 0.4); }
+    .btn-bundle { display: inline-flex; align-items: center; gap: 8px; background: var(--green); color: #fff; font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; box-shadow: 0 8px 20px rgba(22, 101, 52, 0.3); white-space: nowrap; }
+    .btn-bundle:hover { background: var(--green-dark); box-shadow: 0 10px 26px rgba(22, 101, 52, 0.4); }
     .btn-bundle:active { transform: translateY(1px); }
 
     .serve { background: #fff; }
     .serve-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .serve-card { background: var(--violet-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 24px; text-align: center; transition: transform 0.2s, border-color 0.2s; }
-    .serve-card:hover { transform: translateY(-4px); border-color: var(--lavender); }
-    .serve-icon { width: 48px; height: 48px; margin: 0 auto 16px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--violet); box-shadow: 0 4px 10px rgba(124, 58, 237, 0.12); }
+    .serve-card { background: var(--red-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 24px; text-align: center; transition: transform 0.2s, border-color 0.2s; }
+    .serve-card:hover { transform: translateY(-4px); border-color: var(--gold-light); }
+    .serve-icon { width: 48px; height: 48px; margin: 0 auto 16px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--red); box-shadow: 0 4px 10px rgba(185, 28, 28, 0.12); }
     .serve-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.8; fill: none; }
     .serve-card h3 { font-size: 17px; margin-bottom: 6px; }
     .serve-card p { color: var(--muted); font-size: 13.5px; }
 
     .reviews { background: #fff; }
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 40px; }
-    .review-card { background: var(--violet-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
-    .review-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(91, 33, 182, 0.18); }
-    .stars { display: flex; gap: 4px; color: #fbbf24; }
+    .review-card { background: var(--red-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
+    .review-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(127, 29, 29, 0.18); }
+    .stars { display: flex; gap: 4px; color: #d4a017; }
     .stars svg { width: 18px; height: 18px; fill: currentColor; }
     .review-text { font-size: 15px; color: var(--text); line-height: 1.6; font-style: italic; flex: 1; }
     .review-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; }
-    .review-avatar { width: 40px; height: 40px; background: var(--violet); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
+    .review-avatar { width: 40px; height: 40px; background: var(--red); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
     .review-name { font-weight: 600; font-size: 14.5px; }
     .review-loc { font-size: 12.5px; color: var(--muted); }
     
@@ -153,59 +193,59 @@
     body.admin-mode .delete-review-btn { display: block; }
 
     .review-cta-container { text-align: center; }
-    .btn-review-cta { background: #fff; color: var(--violet); border: 2px solid var(--violet); padding: 12px 28px; border-radius: 100px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
-    .btn-review-cta:hover { background: var(--violet); color: #fff; }
+    .btn-review-cta { background: #fff; color: var(--red); border: 2px solid var(--red); padding: 12px 28px; border-radius: 100px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+    .btn-review-cta:hover { background: var(--red); color: #fff; }
     
-    .products { background: var(--violet-soft); padding-top: 64px; }
+    .products { background: #fff5ef; padding-top: 64px; }
     .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .product-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
-    .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(91, 33, 182, 0.22); }
-    .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--violet-soft); position: relative; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(127, 29, 29, 0.22); }
+    .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--red-soft); position: relative; }
     .product-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .product-badge { position: absolute; top: 14px; left: 14px; background: var(--sale); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 100px; box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3); z-index: 2; }
+    .product-badge { position: absolute; top: 14px; left: 14px; background: var(--green); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 100px; box-shadow: 0 6px 16px rgba(22, 101, 52, 0.3); z-index: 2; }
     .product-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
-    .product-tag { display: inline-block; align-self: flex-start; background: var(--violet-soft); color: var(--violet-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
+    .product-tag { display: inline-block; align-self: flex-start; background: var(--red-soft); color: var(--red-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
     .product-card h3 { font-size: 20px; margin-bottom: 6px; }
     .product-desc { color: var(--muted); font-size: 14.5px; flex: 1; margin-bottom: 18px; }
     .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--violet-dark); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--red-dark); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .price .was { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: #9f8a8f; text-decoration: line-through; }
     .price small { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); display: block; letter-spacing: 0.02em; width: 100%; }
-    .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--violet); color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
-    .btn-add:hover { background: var(--violet-dark); }
+    .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
+    .btn-add:hover { background: var(--red-dark); }
     .btn-add:active { transform: translateY(1px); }
 
-    .custom-banner { background: linear-gradient(135deg, var(--violet-dark), var(--violet) 60%, #a78bfa); border-radius: 24px; padding: 56px 48px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; margin-top: 40px; }
+    .custom-banner { background: linear-gradient(135deg, var(--green-dark), var(--green) 60%, #4d9a5f); border-radius: 24px; padding: 56px 48px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; margin-top: 40px; }
     .custom-banner::after { content: ''; position: absolute; top: -60px; right: -40px; width: 220px; height: 220px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; }
     .custom-banner h2 { font-size: clamp(26px, 3.5vw, 34px); margin-bottom: 8px; color: #fff; }
     .custom-banner p { color: rgba(255, 255, 255, 0.85); font-size: 16px; max-width: 480px; }
-    .custom-banner .btn-white { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--violet-dark); font-weight: 600; font-size: 15px; padding: 15px 30px; border-radius: 100px; text-decoration: none; transition: transform 0.15s, box-shadow 0.2s; white-space: nowrap; position: relative; z-index: 1; border: none; cursor: pointer; }
+    .custom-banner .btn-white { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--green-dark); font-weight: 600; font-size: 15px; padding: 15px 30px; border-radius: 100px; text-decoration: none; transition: transform 0.15s, box-shadow 0.2s; white-space: nowrap; position: relative; z-index: 1; border: none; cursor: pointer; }
     .custom-banner .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2); }
     
-    .contact { background: var(--violet-soft); min-height: 80vh; }
+    .contact { background: #fff5ef; min-height: 80vh; }
     .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
     .contact-info h2 { font-size: clamp(28px, 3.5vw, 38px); margin-bottom: 16px; }
     .contact-info > p { color: var(--muted); font-size: 16px; margin-bottom: 32px; max-width: 420px; }
     .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
-    .contact-detail .ci { width: 42px; height: 42px; background: #fff; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--violet); flex-shrink: 0; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.1); }
+    .contact-detail .ci { width: 42px; height: 42px; background: #fff; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--red); flex-shrink: 0; box-shadow: 0 4px 10px rgba(185, 28, 28, 0.1); }
     .contact-detail .ci svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.8; fill: none; }
-    .contact-detail .ct-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--violet-dark); margin-bottom: 2px; }
+    .contact-detail .ct-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-dark); margin-bottom: 2px; }
     .contact-detail a, .contact-detail p { color: var(--text); font-size: 15.5px; font-weight: 500; text-decoration: none; }
-    .contact-detail a:hover { color: var(--violet); }
+    .contact-detail a:hover { color: var(--red); }
     
-    .quote-form { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 32px; box-shadow: 0 18px 40px -20px rgba(91, 33, 182, 0.18); }
+    .quote-form { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 32px; box-shadow: 0 18px 40px -20px rgba(127, 29, 29, 0.18); }
     .quote-form h3 { font-size: 22px; margin-bottom: 6px; }
     .quote-form > p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { margin-bottom: 16px; }
     .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .field input, .field select, .field textarea { width: 100%; font-family: inherit; font-size: 14.5px; color: var(--text); background: var(--violet-soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; background: #fff; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12); }
+    .field input, .field select, .field textarea { width: 100%; font-family: inherit; font-size: 14.5px; color: var(--text); background: var(--red-soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; background: #fff; border-color: var(--red); box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12); }
     .field textarea { resize: vertical; min-height: 100px; }
     .btn-submit { width: 100%; background: #25D366; color: #fff; font-family: inherit; font-weight: 600; font-size: 15.5px; padding: 15px; border: none; border-radius: 100px; cursor: pointer; transition: background 0.2s, transform 0.1s; margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .btn-submit:hover { background: #1da851; }
     .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
-    .form-note a { color: var(--violet); font-weight: 600; text-decoration: underline; }
+    .form-note a { color: var(--red); font-weight: 600; text-decoration: underline; }
 
     footer { padding: 48px 0 32px; border-top: 1px solid var(--border); background: #fff; }
     .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 36px; }
@@ -213,12 +253,12 @@
     .footer-cols { display: flex; gap: 64px; flex-wrap: wrap; }
     .footer-col h4 { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); margin-bottom: 14px; }
     .footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 8px; cursor: pointer; }
-    .footer-col a:hover { color: var(--violet); }
+    .footer-col a:hover { color: var(--red); }
     .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--border); }
     .footer-bottom p { color: var(--muted); font-size: 13px; }
     .footer-social { display: flex; gap: 12px; }
-    .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: var(--violet-soft); color: var(--violet-dark); display: flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s; }
-    .footer-social a:hover { background: var(--violet); color: #fff; }
+    .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: var(--red-soft); color: var(--red-dark); display: flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s; }
+    .footer-social a:hover { background: var(--red); color: #fff; }
     .footer-social svg { width: 17px; height: 17px; fill: currentColor; }
 
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
@@ -238,18 +278,21 @@
     .cart-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
     .cart-item-info { flex: 1; }
     .cart-item-info h4 { font-size: 15px; margin-bottom: 4px; }
-    .cart-item-info .item-price { color: var(--violet-dark); font-weight: 700; font-size: 14px; }
+    .cart-item-info .item-price { color: var(--red-dark); font-weight: 700; font-size: 14px; }
     .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .qty-btn { width: 24px; height: 24px; border-radius: 4px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .qty-btn:hover { background: var(--violet-soft); border-color: var(--violet); color: var(--violet); }
+    .qty-btn:hover { background: var(--red-soft); border-color: var(--red); color: var(--red); }
     .qty-display { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
     .remove-item { background: none; border: none; color: #ef4444; font-size: 13px; cursor: pointer; text-decoration: underline; margin-top: 4px; padding: 0; }
-    .cart-footer { padding: 24px; border-top: 1px solid var(--border); background: var(--violet-soft); }
+    .cart-footer { padding: 24px; border-top: 1px solid var(--border); background: var(--red-soft); }
     .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; margin-bottom: 16px; }
     .btn-checkout { width: 100%; background: #25D366; color: #fff; font-family: inherit; font-weight: 600; font-size: 16px; padding: 15px; border: none; border-radius: 100px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; }
     .btn-checkout:hover { background: #1da851; }
     .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
     .overlay.open { display: block; }
+
+    /* ---- SNOWFLAKE DIVIDER ---- */
+    .snow-divider { text-align: center; font-size: 20px; letter-spacing: 12px; color: var(--gold); opacity: 0.7; margin: 0 0 36px; user-select: none; }
 
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
@@ -282,6 +325,9 @@
   </style>
 </head>
 <body>
+  <!-- Snowfall layer -->
+  <div class="snow" aria-hidden="true" id="snow"></div>
+
   <header>
     <div class="container header-inner">
       <a class="logo" onclick="showPage('home')">
@@ -306,14 +352,11 @@
     </div>
   </header>
 
-  <!-- LIMITED TIME OFFER STRIP -->
+  <!-- CHRISTMAS OFFER STRIP -->
   <div class="offer-strip">
     <div class="container offer-strip-inner">
-      <span class="offer-pill">
-        <svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14l-6-4.5h7.5z"/></svg>
-        Limited Time Offer
-      </span>
-      <span class="offer-copy">Signature candles now <strong>400 EGP</strong> <s>450 EGP</s> — save 50 EGP</span>
+      <span class="offer-pill">🎄 Christmas Sale</span>
+      <span class="offer-copy">Signature 250g candles now <strong>400 EGP</strong> <s>450 EGP</s> — save 50 EGP</span>
       <span class="offer-countdown" id="offer-countdown">Ends 1 Jan 2027</span>
     </div>
   </div>
@@ -369,7 +412,7 @@
           <label for="revText">Your Review</label>
           <textarea id="revText" name="revText" placeholder="Tell us what you loved about the candles..." required></textarea>
         </div>
-        <button type="submit" class="btn-submit" style="background: var(--violet);">
+        <button type="submit" class="btn-submit" style="background: var(--red);">
           Submit Review
         </button>
       </form>
@@ -380,12 +423,12 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="hero-badge"><span></span> Handcrafted in Cairo</span>
-          <h1>Candles that turn spaces into <em>moments</em></h1>
-          <p>Artisan candles for homes, offices, restaurants, and events. Custom scents, elegant designs, and wholesale orders — made with care.</p>
+          <span class="hero-badge"><span></span> 🎄 Handcrafted in Cairo</span>
+          <h1>Candles that turn spaces into <em>Christmas moments</em></h1>
+          <p>Artisan Christmas candles for homes, offices, restaurants, and holiday events. Custom scents, elegant designs, and wholesale orders — made with care.</p>
           <div class="hero-actions">
             <button class="btn-primary" onclick="showPage('shop')">
-              Shop Candles
+              Shop Christmas Candles
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
             <button class="btn-ghost" onclick="showPage('contact')">Request a Quote</button>
@@ -393,6 +436,7 @@
         </div>
         <div class="hero-visual" aria-hidden="true" onclick="showPage('shop')">
           <span class="hero-sale-ribbon">Now 400 EGP</span>
+          <span class="hero-snow-ornament">❄</span>
           <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="OUD handcrafted candle by Violeta for Decor">
         </div>
       </div>
@@ -400,7 +444,7 @@
     <div class="trust-strip">
       <div class="container trust-inner">
         <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 100% natural soy wax</div>
-        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Hand-poured in small batches</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Hand-poured for the holidays</div>
         <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Custom scents &amp; branding</div>
         <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Wholesale pricing available</div>
       </div>
@@ -410,12 +454,12 @@
         <div class="section-head">
           <span class="section-label">Who We Serve</span>
           <h2>Candles for every space</h2>
-          <p>From intimate homes to busy restaurants and large events, we help create the right atmosphere.</p>
+          <p>From intimate homes to busy restaurants and large holiday events, we help create the right atmosphere.</p>
         </div>
         <div class="serve-grid">
           <div class="serve-card">
             <div class="serve-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div>
-            <h3>Homes</h3><p>Cosy scents that make your home feel warm and welcoming.</p>
+            <h3>Homes</h3><p>Cosy scents that make your home feel warm and welcoming this Christmas.</p>
           </div>
           <div class="serve-card">
             <div class="serve-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
@@ -427,7 +471,7 @@
           </div>
           <div class="serve-card">
             <div class="serve-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14l-6-4.5h7.5z"/></svg></div>
-            <h3>Events</h3><p>Elegant candles for weddings, celebrations and corporate events.</p>
+            <h3>Events</h3><p>Elegant candles for weddings, Christmas parties and corporate events.</p>
           </div>
         </div>
       </div>
@@ -468,7 +512,7 @@
               <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
-            <p class="review-text">"I bought the Lavender candle as a gift for my mom, and she loved it. The packaging is beautiful and the scent is so relaxing."</p>
+            <p class="review-text">"I bought the Lavender candle as a Christmas gift for my mom, and she loved it. The packaging is beautiful and the scent is so relaxing."</p>
             <div class="review-author">
               <div class="review-avatar">A</div>
               <div>
@@ -508,14 +552,14 @@
     <section class="products">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Our Collection</span>
+          <span class="section-label">🎄 Our Christmas Collection</span>
           <h2>Signature candles</h2>
-          <p>Each candle is hand-poured with premium soy wax and phthalate-free fragrance oils. Choose a favourite or ask us to create something custom.</p>
+          <p>Each 250g candle is hand-poured with premium soy wax and phthalate-free fragrance oils. Choose a favourite or ask us to create something custom.</p>
         </div>
         <div class="product-grid">
           <div class="product-card">
             <div class="product-thumb">
-              <span class="product-badge">Limited Time · Save 50 EGP</span>
+              <span class="product-badge">Christmas Sale · Save 50 EGP</span>
               <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="Oud candle by Violeta for Decor">
             </div>
             <div class="product-body">
@@ -523,8 +567,8 @@
               <h3>OUD</h3>
               <p class="product-desc">Rich, woody, and warm. A luxurious scent that brings depth and elegance to any room.</p>
               <div class="product-foot">
-                <div class="price">400 EGP <span class="was">450 EGP</span><small>200g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('OUD Candle', 400, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
+                <div class="price">400 EGP <span class="was">450 EGP</span><small>250g · 40h burn</small></div>
+                <button class="btn-add" onclick="addToCart('OUD Candle (250g)', 400, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
                   Add to Cart
                 </button>
               </div>
@@ -532,7 +576,7 @@
           </div>
           <div class="product-card">
             <div class="product-thumb">
-              <span class="product-badge">Limited Time · Save 50 EGP</span>
+              <span class="product-badge">Christmas Sale · Save 50 EGP</span>
               <img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt="Lavender candle by Violeta for Decor">
             </div>
             <div class="product-body">
@@ -540,8 +584,8 @@
               <h3>LAVENDER</h3>
               <p class="product-desc">Calming lavender with a hint of vanilla. Perfect for bedrooms and relaxation spaces.</p>
               <div class="product-foot">
-                <div class="price">400 EGP <span class="was">450 EGP</span><small>200g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Lavender Candle', 400, 'https://i.postimg.cc/YSRR50M7/image-317.jpg')">
+                <div class="price">400 EGP <span class="was">450 EGP</span><small>250g · 40h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Lavender Candle (250g)', 400, 'https://i.postimg.cc/YSRR50M7/image-317.jpg')">
                   Add to Cart
                 </button>
               </div>
@@ -549,7 +593,7 @@
           </div>
           <div class="product-card">
             <div class="product-thumb">
-              <span class="product-badge">Limited Time · Save 50 EGP</span>
+              <span class="product-badge">Christmas Sale · Save 50 EGP</span>
               <img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt="Jasmine candle by Violeta for Decor">
             </div>
             <div class="product-body">
@@ -557,8 +601,8 @@
               <h3>JASMINE</h3>
               <p class="product-desc">Floral and delicate. Beautiful for weddings, gifts, and special occasions.</p>
               <div class="product-foot">
-                <div class="price">400 EGP <span class="was">450 EGP</span><small>200g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Jasmine Candle', 400, 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg')">
+                <div class="price">400 EGP <span class="was">450 EGP</span><small>250g · 40h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Jasmine Candle (250g)', 400, 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg')">
                   Add to Cart
                 </button>
               </div>
@@ -566,7 +610,7 @@
           </div>
         </div>
 
-        <!-- 3-CANDLE BUNDLE -->
+        <!-- 3-CANDLE CHRISTMAS BUNDLE -->
         <div class="bundle-wrap">
           <div class="bundle-card">
             <div class="bundle-visual">
@@ -578,12 +622,9 @@
               </div>
             </div>
             <div class="bundle-body">
-              <span class="bundle-tag">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14l-6-4.5h7.5z"/></svg>
-                Bundle Offer
-              </span>
-              <h3>The 3-Candle Bundle</h3>
-              <p>Get our three signature scents together — OUD, LAVENDER, and JASMINE — in one beautifully boxed set. The perfect gift or a complete home fragrance collection.</p>
+              <span class="bundle-tag">🎁 Christmas Bundle</span>
+              <h3>The 3-Candle Christmas Bundle</h3>
+              <p>Get our three signature 250g scents together — OUD, LAVENDER, and JASMINE — in one beautifully boxed set. The perfect Christmas gift or a complete home fragrance collection.</p>
               <div class="bundle-includes">
                 <span class="bundle-chip">OUD</span>
                 <span class="bundle-chip">LAVENDER</span>
@@ -593,9 +634,9 @@
                 <div class="bundle-price">
                   <span class="now">1150 EGP</span>
                   <span class="was">1350 EGP</span>
-                  <small>200g each · 40h burn · boxed set</small>
+                  <small>250g each · 40h burn · boxed set</small>
                 </div>
-                <button class="btn-bundle" onclick="addToCart('3-Candle Bundle (OUD + Lavender + Jasmine)', 1150, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
+                <button class="btn-bundle" onclick="addToCart('3-Candle Christmas Bundle (OUD + Lavender + Jasmine, 250g each)', 1150, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
                   Add Bundle to Cart
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
@@ -606,8 +647,8 @@
 
         <div class="custom-banner">
           <div>
-            <h2>Planning a big order?</h2>
-            <p>We offer wholesale pricing, custom scents, and branded candles for businesses and events. Tell us what you need and we'll send you a quote.</p>
+            <h2>Planning a big Christmas order?</h2>
+            <p>We offer wholesale pricing, custom scents, and branded candles for businesses and holiday events. Tell us what you need and we'll send you a quote.</p>
           </div>
           <button class="btn-white" onclick="showPage('contact')">Request a Quote <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
@@ -620,8 +661,8 @@
       <div class="container contact-grid">
         <div class="contact-info">
           <span class="section-label">Get in Touch</span>
-          <h2>Let's talk candles</h2>
-          <p>Whether you'd like to place an order or request a quote for a larger project, we'd love to hear from you.</p>
+          <h2>Let's talk Christmas candles</h2>
+          <p>Whether you'd like to place a holiday order or request a quote for a larger project, we'd love to hear from you.</p>
           <div class="contact-detail">
             <div class="ci"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></div>
             <div><div class="ct-label">Email</div><a href="mailto:hello@violetafordecor.com">hello@violetafordecor.com</a></div>
@@ -636,7 +677,7 @@
           </div>
         </div>
         <form class="quote-form" id="quoteForm" novalidate>
-          <h3>Request a quote</h3>
+          <h3>Request a Christmas quote</h3>
           <p>Fill in the details below and we'll get back to you on WhatsApp.</p>
           <div class="form-row">
             <div class="field">
@@ -670,12 +711,12 @@
             </span>
             <span class="logo-text">Violeta<small>For Decor</small></span>
           </a>
-          <p>Handcrafted artisan candles for homes, offices, restaurants, and events. Made with care, one pour at a time.</p>
+          <p>Handcrafted artisan candles for homes, offices, restaurants, and holiday events. Made with care, one pour at a time.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
             <h4>Shop</h4>
-            <a onclick="showPage('shop')">Signature Candles</a>
+            <a onclick="showPage('shop')">Christmas Candles</a>
           </div>
           <div class="footer-col">
             <h4>Company</h4>
@@ -686,7 +727,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 Violeta for Decor. All rights reserved.</p>
+        <p>© 2025 Violeta for Decor. All rights reserved. 🎄</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/violeta_for_decor/" aria-label="Instagram">
             <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 6.9a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-8.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
@@ -838,7 +879,7 @@
         let starsHTML = '';
         for(let i=0; i<5; i++) {
           if(i < review.stars) {
-            starsHTML += `<svg viewBox="0 0 24 24" style="fill: #fbbf24;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+            starsHTML += `<svg viewBox="0 0 24 24" style="fill: #d4a017;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
           } else {
             starsHTML += `<svg viewBox="0 0 24 24" style="fill: #e5e7eb;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
           }
@@ -927,11 +968,30 @@
       setInterval(update, 1000);
     }
 
+    // Snowfall generator
+    function createSnow() {
+      const snow = document.getElementById('snow');
+      if (!snow) return;
+      const flakes = ['❄', '❅', '❆', '•', '❄', '❅'];
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (Math.random() * 10 + 8) + 'px';
+        span.style.opacity = (Math.random() * 0.5 + 0.35).toFixed(2);
+        span.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        span.style.animationDelay = (-Math.random() * 20) + 's';
+        snow.appendChild(span);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       showPage('home');
       updateCartUI();
       loadReviews();
       startOfferCountdown();
+      createSnow();
     });
   </script>
 </body>
