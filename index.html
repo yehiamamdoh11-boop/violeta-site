@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Violeta for Decor — Handcrafted Christmas Candles</title>
+  <title>Violeta for Decor — Handcrafted Christmas Candles & Diffusers</title>
   <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/kgPZZSwX/518487079-17953151486987420-3960081446019770924-n.jpg">
   <link rel="apple-touch-icon" href="https://i.postimg.cc/kgPZZSwX/518487079-17953151486987420-3960081446019770924-n.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,13 +142,15 @@
     .bundle-stack img:nth-child(4) { transform: rotate(4deg) translateY(-4px); z-index: 3; }
     .bundle-save-badge { position: absolute; top: 18px; right: 18px; z-index: 2; background: #fff; color: var(--green); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; padding: 8px 15px; border-radius: 100px; box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
     .bundle-visual.gold-theme .bundle-save-badge { color: var(--red); }
+    .bundle-delivery-badge { position: absolute; bottom: 16px; left: 16px; z-index: 2; background: var(--gold-light); color: #5c3d00; font-weight: 800; font-size: 11px; letter-spacing: 0.04em; padding: 6px 12px; border-radius: 100px; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 8px 18px rgba(0,0,0,0.18); }
     .bundle-body { padding: 32px 34px 34px; display: flex; flex-direction: column; }
     .bundle-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; background: var(--save-soft); color: var(--save); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 12px; }
     .bundle-visual.gold-theme ~ .bundle-body .bundle-tag { background: var(--red-soft); color: var(--red-dark); }
     .bundle-body h3 { font-size: 26px; line-height: 1.15; margin-bottom: 10px; }
     .bundle-body > p { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; }
-    .bundle-includes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .bundle-includes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .bundle-chip { background: var(--red-soft); border: 1px solid var(--border); color: var(--red-dark); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 100px; }
+    .bundle-perk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green-dark); background: var(--green-soft); border: 1px solid #bbf7d0; padding: 7px 14px; border-radius: 100px; margin-bottom: 20px; align-self: flex-start; }
     .bundle-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 18px; border-top: 1px dashed var(--border); margin-top: auto; }
     .bundle-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .bundle-price .now { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--red-dark); line-height: 1; }
@@ -191,6 +193,7 @@
     
     .products { background: #fff5ef; padding-top: 64px; }
     .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .product-grid.single-highlight { grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content: center; }
     .product-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
     .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(127, 29, 29, 0.22); }
     .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--red-soft); position: relative; }
@@ -199,7 +202,7 @@
     .product-body { padding: 20px 20px 24px; display: flex; flex-direction: column; flex: 1; }
     .product-tag { display: inline-block; align-self: flex-start; background: var(--red-soft); color: var(--red-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 10px; }
     .product-card h3 { font-size: 19px; margin-bottom: 6px; }
-    .product-desc { color: var(--muted); font-size: 13.5px; flex: 1; margin-bottom: 16px; }
+    .product-desc { color: var(--muted); font-size: 13.5px; flex: 1; margin-bottom: 14px; }
     .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .price { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--red-dark); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
     .price .was { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #9f8a8f; text-decoration: line-through; }
@@ -207,6 +210,73 @@
     .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: #fff; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
     .btn-add:hover { background: var(--red-dark); }
     .btn-add:active { transform: translateY(1px); }
+
+    /* ---- SCENT & FREE GIFT PICKERS ---- */
+    .scent-picker { margin-bottom: 14px; }
+    .scent-picker-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-dark); margin-bottom: 8px; }
+    .scent-picker-label.gift-label { color: var(--red-dark); }
+    .scent-options { display: flex; flex-wrap: wrap; gap: 7px; }
+    .scent-pill { position: relative; cursor: pointer; }
+    .scent-pill input { position: absolute; opacity: 0; pointer-events: none; }
+    .scent-pill span {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .scent-pill input:checked + span {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(22, 101, 52, 0.25);
+    }
+    .scent-pill:hover span { border-color: var(--green); color: var(--green-dark); }
+    .scent-pill input:checked:hover + span { color: #fff; }
+
+    .gift-picker .scent-pill input:checked + span {
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+    }
+    .gift-picker .scent-pill:hover span { border-color: var(--red); color: var(--red-dark); }
+    .gift-picker .scent-pill input:checked:hover + span { color: #fff; }
+
+    .free-gift-banner {
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #fff1f1, #fee2e2);
+      border: 1px dashed var(--red); color: var(--red-dark);
+      font-size: 12.5px; font-weight: 700; padding: 9px 13px;
+      border-radius: 10px; margin-bottom: 14px;
+    }
+    .free-gift-banner svg { width: 16px; height: 16px; fill: var(--red); flex-shrink: 0; }
+
+    /* ---- 90% NATURAL OIL NOTE ---- */
+    .natural-oil-note {
+      max-width: 380px;
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+    .natural-oil-note span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 100px;
+      box-shadow: 0 8px 20px rgba(22, 101, 52, 0.28);
+    }
 
     .custom-banner { background: linear-gradient(135deg, var(--green-dark), var(--green) 60%, #4d9a5f); border-radius: 24px; padding: 56px 48px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; margin-top: 48px; }
     .custom-banner::after { content: ''; position: absolute; top: -60px; right: -40px; width: 220px; height: 220px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; }
@@ -272,6 +342,7 @@
     .cart-item-info { flex: 1; }
     .cart-item-info h4 { font-size: 15px; margin-bottom: 4px; }
     .cart-item-info .item-price { color: var(--red-dark); font-weight: 700; font-size: 14px; }
+    .cart-item-info .item-price.free { color: var(--green); }
     .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .qty-btn { width: 24px; height: 24px; border-radius: 4px; border: 1px solid var(--border); background: #fff; color: var(--text); font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .qty-btn:hover { background: var(--red-soft); border-color: var(--red); color: var(--red); }
@@ -346,7 +417,7 @@
   <div class="offer-strip">
     <div class="container offer-strip-inner">
       <span class="offer-pill">🎄 Christmas Sale</span>
-      <span class="offer-copy">All 250g candles now <strong>500 EGP</strong> <s>550 EGP</s> — save 50 EGP</span>
+      <span class="offer-copy">250g Candles <strong>500 EGP</strong> <s>550 EGP</s> · Diffuser <strong>1250 EGP</strong> + <strong>FREE Candle</strong> · Bundles ship <strong>FREE</strong></span>
       <span class="offer-countdown" id="offer-countdown">Ends 1 Jan 2027</span>
     </div>
   </div>
@@ -415,10 +486,10 @@
         <div class="hero-copy">
           <span class="hero-badge"><span></span> 🎄 Handcrafted in Cairo</span>
           <h1>Candles that turn spaces into <em>Christmas moments</em></h1>
-          <p>Artisan Christmas candles for homes, offices, restaurants, and holiday events. Custom scents, elegant designs, and wholesale orders — made with care.</p>
+          <p>Artisan Christmas candles and reed diffusers for homes, offices, restaurants, and holiday events. Custom scents, elegant designs, and wholesale orders — made with care.</p>
           <div class="hero-actions">
             <button class="btn-primary" onclick="showPage('shop')">
-              Shop Christmas Candles
+              Shop Christmas Collection
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
             <button class="btn-ghost" onclick="showPage('contact')">Request a Quote</button>
@@ -435,7 +506,7 @@
       <div class="container trust-inner">
         <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 100% natural soy wax</div>
         <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Hand-poured for the holidays</div>
-        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Custom scents &amp; branding</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Free delivery on candle bundles</div>
         <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Wholesale pricing available</div>
       </div>
     </div>
@@ -617,12 +688,101 @@
           </div>
         </div>
 
+        <!-- REED DIFFUSER SECTION -->
+        <div class="section-head" style="margin-top: 72px; margin-bottom: 20px;">
+          <span class="section-label">✨ New Arrival</span>
+          <h2>Reed Diffusers</h2>
+          <p>Long-lasting home fragrance with natural essential oils. Choose your favourite scent — and get a <strong>FREE 250g candle of your choice</strong> with every diffuser!</p>
+        </div>
+
+        <!-- 90% NATURAL OIL NOTE ABOVE DIFFUSER -->
+        <div class="natural-oil-note">
+          <span>🌿 90% Natural Essential Oils</span>
+        </div>
+
+        <div class="product-grid single-highlight">
+          <div class="product-card">
+            <div class="product-thumb">
+              <span class="product-badge">Christmas Sale · Save 50 EGP</span>
+              <img src="https://i.postimg.cc/QNKpF8cY/image-405.jpg" alt="Reed Diffuser by Violeta for Decor">
+            </div>
+            <div class="product-body">
+              <span class="product-tag">New Arrival</span>
+              <h3>REED DIFFUSER</h3>
+              <p class="product-desc">Elegant, flame-free fragrance for any room. Made with natural essential oils and a stylish reed bottle.</p>
+
+              <div class="free-gift-banner">
+                <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12h16zm2-5H2v5h20V7zm-10 0v15h-2V7h2zm4.5-4.5c1.5 0 2.5 1 2.5 2.5 0 1.5-1.5 2.5-3.5 2.5h-2V7.5C13.5 5.5 14.5 4 16.5 4zM7.5 4C9.5 4 10.5 5.5 10.5 7.5V10h-2C6.5 10 5 9 5 7.5 5 6 6 4.5 7.5 4.5z"/></svg>
+                Buy 1 Diffuser → Get 1 FREE 250g Candle!
+              </div>
+
+              <!-- DIFFUSER SCENT PICKER -->
+              <div class="scent-picker">
+                <span class="scent-picker-label">1. Choose Diffuser Scent:</span>
+                <div class="scent-options" id="diffuserScents">
+                  <label class="scent-pill">
+                    <input type="radio" name="diffuserScent" value="Lavender" checked>
+                    <span>Lavender</span>
+                  </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="diffuserScent" value="Jasmine">
+                    <span>Jasmine</span>
+                  </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="diffuserScent" value="Oud">
+                    <span>Oud</span>
+                  </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="diffuserScent" value="Misk">
+                    <span>Misk</span>
+                  </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="diffuserScent" value="Vanilla">
+                    <span>Vanilla</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- FREE CANDLE PICKER -->
+              <div class="scent-picker gift-picker">
+                <span class="scent-picker-label gift-label">2. Choose Your FREE Candle Scent:</span>
+                <div class="scent-options" id="freeCandleScents">
+                  <label class="scent-pill">
+                    <input type="radio" name="freeCandleScent" value="OUD" checked>
+                    <span>OUD</span>
+                  </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="freeCandleScent" value="LAVENDER">
+                    <span>LAVENDER</span>
+                  </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="freeCandleScent" value="JASMINE">
+                    <span>JASMINE</span>
+                  </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="freeCandleScent" value="MISK">
+                    <span>MISK</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="product-foot">
+                <div class="price">1250 EGP <span class="was">1300 EGP</span><small>Reed Diffuser + FREE 250g Candle</small></div>
+                <button class="btn-add" onclick="addDiffuserToCart()">
+                  Add Diffuser + Free Candle
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- BUNDLES -->
         <div class="bundles-wrap">
           <!-- 3-CANDLE BUNDLE -->
           <div class="bundle-card">
             <div class="bundle-visual">
               <span class="bundle-save-badge">Save 300 EGP</span>
+              <span class="bundle-delivery-badge">🚚 FREE DELIVERY</span>
               <div class="bundle-stack">
                 <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="OUD candle">
                 <img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt="Lavender candle">
@@ -639,13 +799,14 @@
                 <span class="bundle-chip">JASMINE</span>
                 <span class="bundle-chip">MISK</span>
               </div>
+              <div class="bundle-perk">🚚 Free Delivery Included — Ships at 0 EGP</div>
               <div class="bundle-foot">
                 <div class="bundle-price">
                   <span class="now">1350 EGP</span>
                   <span class="was">1650 EGP</span>
-                  <small>250g each · 40h burn · boxed set</small>
+                  <small>250g each · 40h burn · boxed set · FREE delivery</small>
                 </div>
-                <button class="btn-bundle" onclick="addToCart('3-Candle Christmas Bundle (250g each - choose any 3: OUD / LAVENDER / JASMINE / MISK)', 1350, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
+                <button class="btn-bundle" onclick="addBundleToCart('3-Candle Christmas Bundle (250g each - choose any 3: OUD / LAVENDER / JASMINE / MISK)', 1350, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
                   Add 3-Candle Bundle
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
@@ -657,6 +818,7 @@
           <div class="bundle-card">
             <div class="bundle-visual gold-theme">
               <span class="bundle-save-badge">Save 550 EGP</span>
+              <span class="bundle-delivery-badge">🚚 FREE DELIVERY</span>
               <div class="bundle-stack">
                 <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="OUD candle">
                 <img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt="Lavender candle">
@@ -674,13 +836,14 @@
                 <span class="bundle-chip">JASMINE</span>
                 <span class="bundle-chip">MISK</span>
               </div>
+              <div class="bundle-perk">🚚 Free Delivery Included — Ships at 0 EGP</div>
               <div class="bundle-foot">
                 <div class="bundle-price">
                   <span class="now">1650 EGP</span>
                   <span class="was">2200 EGP</span>
-                  <small>250g each · 40h burn · complete boxed set</small>
+                  <small>250g each · 40h burn · complete boxed set · FREE delivery</small>
                 </div>
-                <button class="btn-bundle red-btn" onclick="addToCart('4-Candle Christmas Bundle (250g each - OUD + LAVENDER + JASMINE + MISK)', 1650, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
+                <button class="btn-bundle red-btn" onclick="addBundleToCart('4-Candle Christmas Bundle (250g each - OUD + LAVENDER + JASMINE + MISK)', 1650, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
                   Add 4-Candle Bundle
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
@@ -755,12 +918,12 @@
             </span>
             <span class="logo-text">Violeta<small>For Decor</small></span>
           </a>
-          <p>Handcrafted artisan candles for homes, offices, restaurants, and holiday events. Made with care, one pour at a time.</p>
+          <p>Handcrafted artisan candles and reed diffusers for homes, offices, restaurants, and holiday events. Made with care, one pour at a time.</p>
         </div>
         <div class="footer-cols">
           <div class="footer-col">
             <h4>Shop</h4>
-            <a onclick="showPage('shop')">Christmas Candles</a>
+            <a onclick="showPage('shop')">Christmas Candles &amp; Diffusers</a>
           </div>
           <div class="footer-col">
             <h4>Company</h4>
@@ -801,12 +964,13 @@
         cart.forEach((item, index) => {
           total += item.price * item.quantity;
           count += item.quantity;
+          const isFree = item.price === 0;
           cartItemsDiv.innerHTML += `
             <div class="cart-item">
               <img src="${item.image}" alt="${item.name}">
               <div class="cart-item-info">
                 <h4>${item.name}</h4>
-                <div class="item-price">${item.price} EGP each</div>
+                <div class="item-price ${isFree ? 'free' : ''}">${isFree ? 'FREE (0 EGP)' : item.price + ' EGP each'}</div>
                 <div class="qty-controls">
                   <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
                   <span class="qty-display">${item.quantity}</span>
@@ -834,6 +998,32 @@
       updateCartUI();
       document.getElementById('cart-drawer').classList.add('open');
       document.getElementById('overlay').classList.add('open');
+    }
+
+    // Add diffuser (1250 EGP) + selected free candle (0 EGP)
+    function addDiffuserToCart() {
+      const selectedScent = document.querySelector('input[name="diffuserScent"]:checked');
+      const selectedFree = document.querySelector('input[name="freeCandleScent"]:checked');
+      const scent = selectedScent ? selectedScent.value : 'Lavender';
+      const freeScent = selectedFree ? selectedFree.value : 'OUD';
+
+      const candleImages = {
+        'OUD': 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg',
+        'LAVENDER': 'https://i.postimg.cc/YSRR50M7/image-317.jpg',
+        'JASMINE': 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg',
+        'MISK': 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg'
+      };
+
+      // Add diffuser
+      addToCart(`Reed Diffuser — ${scent} Scent (90% Natural Oils)`, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg');
+
+      // Add free candle
+      addToCart(`FREE 250g ${freeScent} Candle (Gift with Diffuser)`, 0, candleImages[freeScent] || candleImages['OUD']);
+    }
+
+    // Add bundle + free delivery
+    function addBundleToCart(name, price, image) {
+      addToCart(name + ' — 🚚 FREE DELIVERY', price, image);
     }
 
     function changeQty(index, change) {
@@ -864,13 +1054,24 @@
 
       let message = `Hello Violeta for Decor! I would like to order:\n\n`;
       let total = 0;
+      let hasBundle = false;
       
       cart.forEach(item => {
-        message += `🕯️ *${item.quantity}x ${item.name}* (${item.price} EGP each)\n`;
-        total += item.price * item.quantity;
+        const lineTotal = item.price * item.quantity;
+        total += lineTotal;
+        if (item.price === 0) {
+          message += `🎁 *${item.quantity}x ${item.name}* — FREE\n`;
+        } else {
+          message += `🕯️ *${item.quantity}x ${item.name}* (${item.price} EGP each = ${lineTotal} EGP)\n`;
+          if (item.name.toLowerCase().includes('bundle')) hasBundle = true;
+        }
       });
 
-      message += `\n*Total: ${total.toFixed(0)} EGP*\n\nPlease let me know how I can pay with cash and arrange delivery.`;
+      message += `\n*Total: ${total.toFixed(0)} EGP*\n`;
+      if (hasBundle) {
+        message += `🚚 *Delivery: FREE (included with bundle)*\n`;
+      }
+      message += `\nPlease let me know how I can pay with cash and arrange delivery.`;
       
       const whatsappUrl = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
