@@ -22,6 +22,10 @@
       --bg: #ffffff;
       --border: #e9e4f5;
       --radius: 16px;
+      --sale: #e11d48;
+      --sale-soft: #ffe4e6;
+      --save: #059669;
+      --save-soft: #d1fae5;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -31,7 +35,6 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
     h1, h2, h3, .serif {
       font-family: 'Playfair Display', Georgia, serif;
@@ -40,49 +43,26 @@
     }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
     
-    /* ---- Header ---- */
-    header {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      z-index: 100;
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-    }
+    header { position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); cursor: pointer; }
-    
-    .logo-mark {
-      width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0;
-    }
+    .logo-mark { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; flex-shrink: 0; }
     .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
-    
     .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 19px; line-height: 1.1; }
     .logo-text small { display: block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--violet); margin-top: 2px; }
-    
-    /* Navigation */
     nav { display: flex; align-items: center; gap: 30px; }
     .nav-link { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; transition: color 0.2s; cursor: pointer; background: none; border: none; font-family: inherit; }
     .nav-link:hover { color: var(--violet); }
     .nav-link.active { color: var(--violet); font-weight: 600; }
-    
-    /* Cart Button */
     .cart-btn { background: var(--violet-soft); color: var(--violet-dark); padding: 10px 20px; border-radius: 100px; font-weight: 600; border: none; cursor: pointer; font-family: inherit; font-size: 15px; display: flex; align-items: center; gap: 8px; transition: background 0.2s; }
     .cart-btn:hover { background: var(--violet); color: #fff; }
     .cart-count { background: var(--violet); color: #fff; font-size: 12px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .cart-btn:hover .cart-count { background: #fff; color: var(--violet); }
 
-    /* ---- Page Sections ---- */
     .page-section { display: none; animation: fadeIn 0.4s ease; }
     .page-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     
-    /* ---- Hero ---- */
     .hero { padding: 96px 0 80px; background: radial-gradient(circle at 85% 20%, rgba(196, 181, 253, 0.35), transparent 45%), radial-gradient(circle at 10% 80%, rgba(237, 233, 254, 0.7), transparent 50%), var(--bg); }
     .hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
     .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--violet-soft); border: 1px solid var(--border); color: var(--violet-dark); font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 100px; margin-bottom: 24px; }
@@ -95,12 +75,11 @@
     .btn-primary:hover { background: var(--violet-dark); box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35); }
     .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; font-size: 15.5px; padding: 15px 20px; text-decoration: none; border-radius: 100px; transition: color 0.2s, background 0.2s; cursor: pointer; border: none; font-family: inherit; background: transparent; }
     .btn-ghost:hover { color: var(--violet); background: var(--violet-soft); }
-    
     .hero-visual { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 24px 48px -16px rgba(91, 33, 182, 0.25); aspect-ratio: 4 / 5; cursor: pointer; transition: transform 0.2s; }
     .hero-visual:hover { transform: scale(1.02); }
     .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-sale-ribbon { position: absolute; top: 18px; left: 18px; background: var(--sale); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; border-radius: 100px; z-index: 2; box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35); }
     
-    /* ---- Trust Strip ---- */
     .trust-strip { padding: 32px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #fff; }
     .trust-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
     .trust-item { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; font-weight: 500; }
@@ -111,8 +90,43 @@
     .section-label { display: inline-block; color: var(--violet); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
     .section-head h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; margin-bottom: 14px; }
     .section-head p { color: var(--muted); font-size: 16.5px; }
+
+    /* ---- LIMITED TIME OFFER STRIP ---- */
+    .offer-strip { background: linear-gradient(135deg, #fff1f2, #ffe4e6 55%, #fecdd3); border-bottom: 1px solid #fecdd3; }
+    .offer-strip-inner { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; padding: 18px 0; text-align: center; }
+    .offer-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--sale); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 14px; border-radius: 100px; box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28); }
+    .offer-pill svg { width: 15px; height: 15px; fill: currentColor; }
+    .offer-copy { font-size: 16px; font-weight: 600; color: #881337; }
+    .offer-copy strong { color: var(--sale); font-size: 18px; }
+    .offer-copy s { color: #9f8a8f; font-weight: 500; }
+    .offer-countdown { font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #fecdd3; color: #9f1239; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 100px; }
     
-    /* ---- Serve ---- */
+    /* ---- BUNDLE BANNER ---- */
+    .bundle-wrap { padding-top: 40px; }
+    .bundle-card { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 0; background: #fff; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(91, 33, 182, 0.28); }
+    .bundle-visual { position: relative; background: linear-gradient(150deg, var(--violet-dark), var(--violet) 55%, #a78bfa); display: flex; align-items: center; justify-content: center; padding: 40px; min-height: 280px; }
+    .bundle-visual::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, rgba(255,255,255,0.18), transparent 55%); }
+    .bundle-stack { position: relative; display: flex; gap: 14px; z-index: 1; }
+    .bundle-stack img { width: 92px; height: 92px; object-fit: cover; border-radius: 14px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 28px rgba(0,0,0,0.22); background: #fff; }
+    .bundle-stack img:nth-child(1) { transform: rotate(-6deg) translateY(6px); }
+    .bundle-stack img:nth-child(2) { transform: rotate(3deg) translateY(-6px); z-index: 2; }
+    .bundle-stack img:nth-child(3) { transform: rotate(-2deg) translateY(8px); }
+    .bundle-save-badge { position: absolute; top: 20px; right: 20px; z-index: 2; background: #fff; color: var(--save); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; padding: 9px 16px; border-radius: 100px; box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
+    .bundle-body { padding: 36px 36px 38px; display: flex; flex-direction: column; }
+    .bundle-tag { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; background: var(--save-soft); color: var(--save); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 14px; }
+    .bundle-body h3 { font-size: 28px; line-height: 1.15; margin-bottom: 10px; }
+    .bundle-body > p { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+    .bundle-includes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .bundle-chip { background: var(--violet-soft); border: 1px solid var(--border); color: var(--violet-dark); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 100px; }
+    .bundle-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 20px; border-top: 1px dashed var(--border); margin-top: auto; }
+    .bundle-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .bundle-price .now { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: var(--violet-dark); line-height: 1; }
+    .bundle-price .was { font-size: 17px; color: #9f8a8f; text-decoration: line-through; font-weight: 500; }
+    .bundle-price small { display: block; width: 100%; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .btn-bundle { display: inline-flex; align-items: center; gap: 8px; background: var(--violet); color: #fff; font-weight: 700; font-size: 15px; padding: 15px 28px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3); white-space: nowrap; }
+    .btn-bundle:hover { background: var(--violet-dark); box-shadow: 0 10px 26px rgba(124, 58, 237, 0.4); }
+    .btn-bundle:active { transform: translateY(1px); }
+
     .serve { background: #fff; }
     .serve-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
     .serve-card { background: var(--violet-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 24px; text-align: center; transition: transform 0.2s, border-color 0.2s; }
@@ -122,7 +136,6 @@
     .serve-card h3 { font-size: 17px; margin-bottom: 6px; }
     .serve-card p { color: var(--muted); font-size: 13.5px; }
 
-    /* ---- Reviews Section ---- */
     .reviews { background: #fff; }
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 40px; }
     .review-card { background: var(--violet-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
@@ -135,63 +148,33 @@
     .review-name { font-weight: 600; font-size: 14.5px; }
     .review-loc { font-size: 12.5px; color: var(--muted); }
     
-    /* Admin Delete Button (Hidden by default) */
-    .delete-review-btn { 
-      display: none; 
-      position: absolute; 
-      top: 16px; 
-      right: 16px; 
-      background: #fee2e2; 
-      color: #ef4444; 
-      border: 1px solid #fecaca; 
-      padding: 4px 10px; 
-      border-radius: 6px; 
-      font-size: 11px; 
-      font-weight: 600; 
-      cursor: pointer; 
-      transition: background 0.2s;
-    }
+    .delete-review-btn { display: none; position: absolute; top: 16px; right: 16px; background: #fee2e2; color: #ef4444; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
     .delete-review-btn:hover { background: #fecaca; }
-    /* Show button if admin mode is active */
     body.admin-mode .delete-review-btn { display: block; }
 
-    /* Review CTA Button */
     .review-cta-container { text-align: center; }
     .btn-review-cta { background: #fff; color: var(--violet); border: 2px solid var(--violet); padding: 12px 28px; border-radius: 100px; font-weight: 600; font-size: 15px; cursor: pointer; transition: all 0.2s; font-family: inherit; }
     .btn-review-cta:hover { background: var(--violet); color: #fff; }
     
-    /* ---- Products (3D Effects) ---- */
-    .products { background: var(--violet-soft); padding-top: 64px; perspective: 1000px; }
+    .products { background: var(--violet-soft); padding-top: 64px; }
     .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .product-card { 
-      background: #fff; 
-      border: 1px solid var(--border); 
-      border-radius: var(--radius); 
-      overflow: hidden; 
-      display: flex; 
-      flex-direction: column; 
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
-      transform-style: preserve-3d;
-    }
-    .product-card:hover { 
-      transform: translateY(-10px) rotateX(2deg) rotateY(-2deg);
-      box-shadow: 20px 20px 40px rgba(91, 33, 182, 0.15);
-    }
-    .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--violet-soft); }
-    .product-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-    .product-card:hover .product-thumb img { transform: scale(1.05); }
-    .product-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; transform: translateZ(20px); }
+    .product-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(91, 33, 182, 0.22); }
+    .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--violet-soft); position: relative; }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-badge { position: absolute; top: 14px; left: 14px; background: var(--sale); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 100px; box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3); z-index: 2; }
+    .product-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
     .product-tag { display: inline-block; align-self: flex-start; background: var(--violet-soft); color: var(--violet-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
     .product-card h3 { font-size: 20px; margin-bottom: 6px; }
     .product-desc { color: var(--muted); font-size: 14.5px; flex: 1; margin-bottom: 18px; }
     .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--violet-dark); }
-    .price small { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); display: block; letter-spacing: 0.02em; }
-    .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--violet); color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; }
+    .price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--violet-dark); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price .was { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: #9f8a8f; text-decoration: line-through; }
+    .price small { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); display: block; letter-spacing: 0.02em; width: 100%; }
+    .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--violet); color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
     .btn-add:hover { background: var(--violet-dark); }
     .btn-add:active { transform: translateY(1px); }
 
-    /* ---- Custom Banner ---- */
     .custom-banner { background: linear-gradient(135deg, var(--violet-dark), var(--violet) 60%, #a78bfa); border-radius: 24px; padding: 56px 48px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; margin-top: 40px; }
     .custom-banner::after { content: ''; position: absolute; top: -60px; right: -40px; width: 220px; height: 220px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; }
     .custom-banner h2 { font-size: clamp(26px, 3.5vw, 34px); margin-bottom: 8px; color: #fff; }
@@ -199,7 +182,6 @@
     .custom-banner .btn-white { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--violet-dark); font-weight: 600; font-size: 15px; padding: 15px 30px; border-radius: 100px; text-decoration: none; transition: transform 0.15s, box-shadow 0.2s; white-space: nowrap; position: relative; z-index: 1; border: none; cursor: pointer; }
     .custom-banner .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2); }
     
-    /* ---- Contact ---- */
     .contact { background: var(--violet-soft); min-height: 80vh; }
     .contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: start; }
     .contact-info h2 { font-size: clamp(28px, 3.5vw, 38px); margin-bottom: 16px; }
@@ -225,7 +207,6 @@
     .form-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
     .form-note a { color: var(--violet); font-weight: 600; text-decoration: underline; }
 
-    /* ---- Footer ---- */
     footer { padding: 48px 0 32px; border-top: 1px solid var(--border); background: #fff; }
     .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 36px; }
     .footer-brand p { color: var(--muted); font-size: 14px; max-width: 280px; margin-top: 12px; }
@@ -240,7 +221,6 @@
     .footer-social a:hover { background: var(--violet); color: #fff; }
     .footer-social svg { width: 17px; height: 17px; fill: currentColor; }
 
-    /* ---- Modals ---- */
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     .modal.open { display: flex; }
     .modal-content { background: #fff; border-radius: var(--radius); padding: 36px; width: 100%; max-width: 480px; position: relative; animation: fadeIn 0.3s ease; }
@@ -248,7 +228,6 @@
     .modal-content h3 { font-size: 24px; margin-bottom: 8px; }
     .modal-content > p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 
-    /* ---- Cart Drawer ---- */
     .cart-drawer { position: fixed; top: 0; right: -400px; width: 100%; max-width: 400px; height: 100vh; background: #fff; box-shadow: -5px 0 30px rgba(0,0,0,0.1); z-index: 1000; transition: right 0.3s ease; display: flex; flex-direction: column; }
     .cart-drawer.open { right: 0; }
     .cart-header { padding: 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
@@ -272,7 +251,6 @@
     .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
     .overlay.open { display: block; }
 
-    /* ---- Responsive ---- */
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
@@ -282,6 +260,8 @@
       .serve-grid { grid-template-columns: repeat(2, 1fr); }
       .reviews-grid { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .bundle-card { grid-template-columns: 1fr; }
+      .bundle-visual { min-height: 220px; }
     }
     @media (max-width: 680px) {
       nav { gap: 15px; }
@@ -295,6 +275,9 @@
       .form-row { grid-template-columns: 1fr; }
       .quote-form { padding: 28px 22px; }
       .footer-cols { gap: 36px; }
+      .bundle-body { padding: 28px 22px 30px; }
+      .bundle-price .now { font-size: 28px; }
+      .offer-strip-inner { gap: 10px; }
     }
   </style>
 </head>
@@ -323,7 +306,18 @@
     </div>
   </header>
 
-  <!-- CART DRAWER -->
+  <!-- LIMITED TIME OFFER STRIP -->
+  <div class="offer-strip">
+    <div class="container offer-strip-inner">
+      <span class="offer-pill">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14l-6-4.5h7.5z"/></svg>
+        Limited Time Offer
+      </span>
+      <span class="offer-copy">Signature candles now <strong>400 EGP</strong> <s>450 EGP</s> — save 50 EGP</span>
+      <span class="offer-countdown" id="offer-countdown">Ends in 23:59:59</span>
+    </div>
+  </div>
+
   <div class="overlay" id="overlay" onclick="toggleCart()"></div>
   <div class="cart-drawer" id="cart-drawer">
     <div class="cart-header">
@@ -344,9 +338,7 @@
       </button>
     </div>
   </div>
-  <!-- END CART DRAWER -->
 
-  <!-- REVIEW MODAL -->
   <div class="modal" id="reviewModal">
     <div class="modal-content">
       <button class="close-modal" onclick="toggleReviewModal()">✕</button>
@@ -400,6 +392,7 @@
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true" onclick="showPage('shop')">
+          <span class="hero-sale-ribbon">Now 400 EGP</span>
           <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="OUD handcrafted candle by Violeta for Decor">
         </div>
       </div>
@@ -440,7 +433,6 @@
       </div>
     </section>
 
-    <!-- REVIEWS SECTION -->
     <section class="reviews">
       <div class="container">
         <div class="section-head">
@@ -449,9 +441,7 @@
           <p>Don't just take our word for it — here's what people are saying about our candles.</p>
         </div>
         
-        <!-- Review Cards Container -->
         <div class="reviews-grid" id="reviewsGrid">
-          <!-- Review 1 -->
           <div class="review-card">
             <div class="stars">
               <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -470,7 +460,6 @@
             </div>
           </div>
 
-          <!-- Review 2 -->
           <div class="review-card">
             <div class="stars">
               <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -489,7 +478,6 @@
             </div>
           </div>
 
-          <!-- Review 3 -->
           <div class="review-card">
             <div class="stars">
               <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -509,16 +497,13 @@
           </div>
         </div>
 
-        <!-- Leave a Review Button -->
         <div class="review-cta-container">
           <button class="btn-review-cta" onclick="toggleReviewModal()">Write a Review</button>
         </div>
-
       </div>
     </section>
-    <!-- END REVIEWS SECTION -->
-
   </main>
+
   <main id="page-shop" class="page-section">
     <section class="products">
       <div class="container">
@@ -530,6 +515,7 @@
         <div class="product-grid">
           <div class="product-card">
             <div class="product-thumb">
+              <span class="product-badge">Limited Time · Save 50 EGP</span>
               <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="Oud candle by Violeta for Decor">
             </div>
             <div class="product-body">
@@ -537,8 +523,8 @@
               <h3>OUD</h3>
               <p class="product-desc">Rich, woody, and warm. A luxurious scent that brings depth and elegance to any room.</p>
               <div class="product-foot">
-                <div class="price">320 EGP<small>200g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('OUD Candle', 320, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
+                <div class="price">400 EGP <span class="was">450 EGP</span><small>200g · 40h burn</small></div>
+                <button class="btn-add" onclick="addToCart('OUD Candle', 400, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
                   Add to Cart
                 </button>
               </div>
@@ -546,6 +532,7 @@
           </div>
           <div class="product-card">
             <div class="product-thumb">
+              <span class="product-badge">Limited Time · Save 50 EGP</span>
               <img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt="Lavender candle by Violeta for Decor">
             </div>
             <div class="product-body">
@@ -553,8 +540,8 @@
               <h3>LAVENDER</h3>
               <p class="product-desc">Calming lavender with a hint of vanilla. Perfect for bedrooms and relaxation spaces.</p>
               <div class="product-foot">
-                <div class="price">280 EGP<small>200g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Lavender Candle', 280, 'https://i.postimg.cc/YSRR50M7/image-317.jpg')">
+                <div class="price">400 EGP <span class="was">450 EGP</span><small>200g · 40h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Lavender Candle', 400, 'https://i.postimg.cc/YSRR50M7/image-317.jpg')">
                   Add to Cart
                 </button>
               </div>
@@ -562,6 +549,7 @@
           </div>
           <div class="product-card">
             <div class="product-thumb">
+              <span class="product-badge">Limited Time · Save 50 EGP</span>
               <img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt="Jasmine candle by Violeta for Decor">
             </div>
             <div class="product-body">
@@ -569,14 +557,53 @@
               <h3>JASMINE</h3>
               <p class="product-desc">Floral and delicate. Beautiful for weddings, gifts, and special occasions.</p>
               <div class="product-foot">
-                <div class="price">300 EGP<small>200g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Jasmine Candle', 300, 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg')">
+                <div class="price">400 EGP <span class="was">450 EGP</span><small>200g · 40h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Jasmine Candle', 400, 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg')">
                   Add to Cart
                 </button>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- 3-CANDLE BUNDLE -->
+        <div class="bundle-wrap">
+          <div class="bundle-card">
+            <div class="bundle-visual">
+              <span class="bundle-save-badge">Save 200 EGP</span>
+              <div class="bundle-stack">
+                <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="OUD candle">
+                <img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt="Lavender candle">
+                <img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt="Jasmine candle">
+              </div>
+            </div>
+            <div class="bundle-body">
+              <span class="bundle-tag">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14l-6-4.5h7.5z"/></svg>
+                Bundle Offer
+              </span>
+              <h3>The 3-Candle Bundle</h3>
+              <p>Get our three signature scents together — OUD, LAVENDER, and JASMINE — in one beautifully boxed set. The perfect gift or a complete home fragrance collection.</p>
+              <div class="bundle-includes">
+                <span class="bundle-chip">OUD</span>
+                <span class="bundle-chip">LAVENDER</span>
+                <span class="bundle-chip">JASMINE</span>
+              </div>
+              <div class="bundle-foot">
+                <div class="bundle-price">
+                  <span class="now">1150 EGP</span>
+                  <span class="was">1350 EGP</span>
+                  <small>200g each · 40h burn · boxed set</small>
+                </div>
+                <button class="btn-bundle" onclick="addToCart('3-Candle Bundle (OUD + Lavender + Jasmine)', 1150, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
+                  Add Bundle to Cart
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="custom-banner">
           <div>
             <h2>Planning a big order?</h2>
@@ -587,6 +614,7 @@
       </div>
     </section>
   </main>
+
   <main id="page-contact" class="page-section">
     <section class="contact">
       <div class="container contact-grid">
@@ -669,10 +697,8 @@
   </footer>
 
   <script>
-    // --- YOUR WHATSAPP NUMBER ---
     const myPhoneNumber = "201557285559"; 
 
-    // --- CART LOGIC ---
     let cart = JSON.parse(localStorage.getItem('violetaCart')) || [];
 
     function updateCartUI() {
@@ -765,7 +791,6 @@
       window.open(whatsappUrl, '_blank');
     }
 
-    // --- PAGE NAVIGATION ---
     function showPage(pageId) {
       document.querySelectorAll('.page-section').forEach(page => {
         page.classList.remove('active');
@@ -784,7 +809,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- QUOTE FORM TO WHATSAPP ---
     document.getElementById('quoteForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = this.name.value.trim();
@@ -802,18 +826,15 @@
       window.open(whatsappUrl, '_blank');
     });
 
-    // --- REVIEW MODAL LOGIC ---
     function toggleReviewModal() {
       document.getElementById('reviewModal').classList.toggle('open');
     }
 
-    // Load saved reviews when page loads
     function loadReviews() {
       const savedReviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
       const reviewsGrid = document.getElementById('reviewsGrid');
       
       savedReviews.forEach((review, index) => {
-        // Generate star SVGs based on rating
         let starsHTML = '';
         for(let i=0; i<5; i++) {
           if(i < review.stars) {
@@ -841,7 +862,6 @@
       });
     }
 
-    // Submit Review Form
     document.getElementById('reviewForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = this.revName.value.trim();
@@ -851,42 +871,51 @@
       
       if (!name || !text) return alert('Please fill in your name and review.');
       
-      // Get existing reviews or empty array
       let reviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
-      
-      // Add new review
       reviews.push({ name, loc, stars, text });
-      
-      // Save back to localStorage
       localStorage.setItem('violetaReviews', JSON.stringify(reviews));
       
-      // Reset form, close modal, and reload the page to show the new review
       this.reset();
       toggleReviewModal();
       window.location.reload(); 
     });
 
-    // --- DELETE REVIEW (ADMIN ONLY) ---
     function deleteReview(index) {
       if(confirm("Are you sure you want to delete this review?")) {
         let reviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
-        reviews.splice(index, 1); // Remove the review
+        reviews.splice(index, 1);
         localStorage.setItem('violetaReviews', JSON.stringify(reviews));
-        window.location.reload(); // Refresh page to update list
+        window.location.reload();
       }
     }
 
-    // --- CHECK FOR ADMIN MODE ---
-    // If the URL has ?admin=true, show delete buttons
     if (window.location.search.includes('admin=true')) {
       document.body.classList.add('admin-mode');
     }
 
-    // Initial setup
+    // Countdown timer for the limited-time offer
+    function startOfferCountdown() {
+      const el = document.getElementById('offer-countdown');
+      if (!el) return;
+      let remaining = 24 * 60 * 60; // 24 hours in seconds
+      setInterval(() => {
+        if (remaining <= 0) {
+          el.textContent = 'Offer ended';
+          return;
+        }
+        remaining--;
+        const h = Math.floor(remaining / 3600).toString().padStart(2, '0');
+        const m = Math.floor((remaining % 3600) / 60).toString().padStart(2, '0');
+        const s = (remaining % 60).toString().padStart(2, '0');
+        el.textContent = `Ends in ${h}:${m}:${s}`;
+      }, 1000);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       showPage('home');
       updateCartUI();
       loadReviews();
+      startOfferCountdown();
     });
   </script>
 </body>
