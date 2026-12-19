@@ -142,12 +142,12 @@
     .offer-countdown { font-variant-numeric: tabular-nums; background: #fff; border: 1px solid #f0c0c0; color: #9f1239; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 100px; }
     
     /* ---- BUNDLE BANNER ---- */
-    .bundle-wrap { padding-top: 40px; }
+    .bundle-wrap { padding-top: 48px; }
     .bundle-card { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 0; background: #fff; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(127, 29, 29, 0.28); }
     .bundle-visual { position: relative; background: linear-gradient(150deg, var(--green-dark), var(--green) 55%, #4d9a5f); display: flex; align-items: center; justify-content: center; padding: 40px; min-height: 280px; }
     .bundle-visual::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, rgba(255,255,255,0.18), transparent 55%); }
-    .bundle-stack { position: relative; display: flex; gap: 14px; z-index: 1; }
-    .bundle-stack img { width: 92px; height: 92px; object-fit: cover; border-radius: 14px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 28px rgba(0,0,0,0.22); background: #fff; }
+    .bundle-stack { position: relative; display: flex; gap: 12px; z-index: 1; justify-content: center; flex-wrap: wrap; }
+    .bundle-stack img { width: 84px; height: 84px; object-fit: cover; border-radius: 14px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 28px rgba(0,0,0,0.22); background: #fff; }
     .bundle-stack img:nth-child(1) { transform: rotate(-6deg) translateY(6px); }
     .bundle-stack img:nth-child(2) { transform: rotate(3deg) translateY(-6px); z-index: 2; }
     .bundle-stack img:nth-child(3) { transform: rotate(-2deg) translateY(8px); }
@@ -197,25 +197,25 @@
     .btn-review-cta:hover { background: var(--red); color: #fff; }
     
     .products { background: #fff5ef; padding-top: 64px; }
-    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .product-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
     .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(127, 29, 29, 0.22); }
     .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--red-soft); position: relative; }
     .product-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .product-badge { position: absolute; top: 14px; left: 14px; background: var(--green); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 12px; border-radius: 100px; box-shadow: 0 6px 16px rgba(22, 101, 52, 0.3); z-index: 2; }
-    .product-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
-    .product-tag { display: inline-block; align-self: flex-start; background: var(--red-soft); color: var(--red-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; }
-    .product-card h3 { font-size: 20px; margin-bottom: 6px; }
-    .product-desc { color: var(--muted); font-size: 14.5px; flex: 1; margin-bottom: 18px; }
-    .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--red-dark); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .price .was { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: #9f8a8f; text-decoration: line-through; }
-    .price small { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; color: var(--muted); display: block; letter-spacing: 0.02em; width: 100%; }
-    .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: #fff; font-weight: 600; font-size: 13.5px; padding: 10px 18px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
+    .product-badge { position: absolute; top: 14px; left: 14px; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 11px; border-radius: 100px; box-shadow: 0 6px 16px rgba(22, 101, 52, 0.3); z-index: 2; }
+    .product-body { padding: 20px 20px 24px; display: flex; flex-direction: column; flex: 1; }
+    .product-tag { display: inline-block; align-self: flex-start; background: var(--red-soft); color: var(--red-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 10px; }
+    .product-card h3 { font-size: 19px; margin-bottom: 6px; }
+    .product-desc { color: var(--muted); font-size: 13.5px; flex: 1; margin-bottom: 16px; }
+    .product-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .price { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--red-dark); display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .price .was { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: #9f8a8f; text-decoration: line-through; }
+    .price small { font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 500; color: var(--muted); display: block; letter-spacing: 0.02em; width: 100%; }
+    .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: #fff; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
     .btn-add:hover { background: var(--red-dark); }
     .btn-add:active { transform: translateY(1px); }
 
-    .custom-banner { background: linear-gradient(135deg, var(--green-dark), var(--green) 60%, #4d9a5f); border-radius: 24px; padding: 56px 48px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; margin-top: 40px; }
+    .custom-banner { background: linear-gradient(135deg, var(--green-dark), var(--green) 60%, #4d9a5f); border-radius: 24px; padding: 56px 48px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden; margin-top: 48px; }
     .custom-banner::after { content: ''; position: absolute; top: -60px; right: -40px; width: 220px; height: 220px; background: rgba(255, 255, 255, 0.08); border-radius: 50%; }
     .custom-banner h2 { font-size: clamp(26px, 3.5vw, 34px); margin-bottom: 8px; color: #fff; }
     .custom-banner p { color: rgba(255, 255, 255, 0.85); font-size: 16px; max-width: 480px; }
@@ -291,9 +291,6 @@
     .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
     .overlay.open { display: block; }
 
-    /* ---- SNOWFLAKE DIVIDER ---- */
-    .snow-divider { text-align: center; font-size: 20px; letter-spacing: 12px; color: var(--gold); opacity: 0.7; margin: 0 0 36px; user-select: none; }
-
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
@@ -356,7 +353,7 @@
   <div class="offer-strip">
     <div class="container offer-strip-inner">
       <span class="offer-pill">🎄 Christmas Sale</span>
-      <span class="offer-copy">Signature 250g candles now <strong>400 EGP</strong> <s>450 EGP</s> — save 50 EGP</span>
+      <span class="offer-copy">All 250g candles now <strong>400 EGP</strong> <s>450 EGP</s> — save 50 EGP</span>
       <span class="offer-countdown" id="offer-countdown">Ends 1 Jan 2027</span>
     </div>
   </div>
@@ -608,6 +605,23 @@
               </div>
             </div>
           </div>
+          <div class="product-card">
+            <div class="product-thumb">
+              <span class="product-badge">Christmas Sale · Save 50 EGP</span>
+              <img src="https://i.postimg.cc/wTvXVxpJ/image-326.jpg" alt="Misk candle by Violeta for Decor">
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Limited</span>
+              <h3>MISK</h3>
+              <p class="product-desc">Soft, warm, and comforting. A timeless classic scent made with natural essential oils.</p>
+              <div class="product-foot">
+                <div class="price">400 EGP <span class="was">450 EGP</span><small>250g · 40h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Misk Candle (250g)', 400, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- 3-CANDLE CHRISTMAS BUNDLE -->
@@ -624,11 +638,12 @@
             <div class="bundle-body">
               <span class="bundle-tag">🎁 Christmas Bundle</span>
               <h3>The 3-Candle Christmas Bundle</h3>
-              <p>Get our three signature 250g scents together — OUD, LAVENDER, and JASMINE — in one beautifully boxed set. The perfect Christmas gift or a complete home fragrance collection.</p>
+              <p>Pick any three of our signature 250g scents — OUD, LAVENDER, JASMINE, or MISK — in one beautifully boxed set. The perfect Christmas gift or a complete home fragrance collection.</p>
               <div class="bundle-includes">
                 <span class="bundle-chip">OUD</span>
                 <span class="bundle-chip">LAVENDER</span>
                 <span class="bundle-chip">JASMINE</span>
+                <span class="bundle-chip">MISK</span>
               </div>
               <div class="bundle-foot">
                 <div class="bundle-price">
@@ -636,7 +651,7 @@
                   <span class="was">1350 EGP</span>
                   <small>250g each · 40h burn · boxed set</small>
                 </div>
-                <button class="btn-bundle" onclick="addToCart('3-Candle Christmas Bundle (OUD + Lavender + Jasmine, 250g each)', 1150, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
+                <button class="btn-bundle" onclick="addToCart('3-Candle Christmas Bundle (250g each - OUD / LAVENDER / JASMINE / MISK)', 1150, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
                   Add Bundle to Cart
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
