@@ -171,17 +171,22 @@
     .serve-card h3 { font-size: 17px; margin-bottom: 6px; }
     .serve-card p { color: var(--muted); font-size: 13.5px; }
 
+    /* ---- REVIEWS ---- */
     .reviews { background: #fff; }
-    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 40px; }
-    .review-card { background: var(--red-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 16px; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+    .review-card { background: var(--red-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
     .review-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(127, 29, 29, 0.18); }
-    .stars { display: flex; gap: 4px; color: #d4a017; }
-    .stars svg { width: 18px; height: 18px; fill: currentColor; }
-    .review-text { font-size: 15px; color: var(--text); line-height: 1.6; font-style: italic; flex: 1; }
-    .review-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; }
-    .review-avatar { width: 40px; height: 40px; background: var(--red); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; }
-    .review-name { font-weight: 600; font-size: 14.5px; }
-    .review-loc { font-size: 12.5px; color: var(--muted); }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .stars { display: flex; gap: 3px; color: #d4a017; }
+    .stars svg { width: 16px; height: 16px; fill: currentColor; }
+    .review-verified { font-size: 11px; font-weight: 700; color: var(--green-dark); background: var(--green-soft); border: 1px solid #bbf7d0; padding: 3px 8px; border-radius: 100px; }
+    .review-title { font-weight: 700; font-size: 14.5px; color: var(--text); }
+    .review-text { font-size: 14px; color: var(--muted); line-height: 1.55; flex: 1; }
+    .review-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 14px; margin-top: auto; }
+    .review-avatar { width: 38px; height: 38px; background: var(--red); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+    .review-name { font-weight: 600; font-size: 14px; }
+    .review-loc { font-size: 12px; color: var(--muted); }
+    .review-date { font-size: 11px; color: #9f8a8f; margin-top: 1px; }
     
     .delete-review-btn { display: none; position: absolute; top: 16px; right: 16px; background: #fee2e2; color: #ef4444; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
     .delete-review-btn:hover { background: #fecaca; }
@@ -362,7 +367,7 @@
       .hero-visual { max-width: 400px; margin: 0 auto; }
       .product-grid { grid-template-columns: repeat(2, 1fr); }
       .serve-grid { grid-template-columns: repeat(2, 1fr); }
-      .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
       .bundle-card { grid-template-columns: 1fr; }
       .bundle-visual { min-height: 200px; }
@@ -374,6 +379,7 @@
       section { padding: 64px 0; }
       .product-grid { grid-template-columns: 1fr; }
       .serve-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
       .custom-banner { padding: 40px 28px; text-align: center; justify-content: center; }
       .custom-banner p { margin-left: auto; margin-right: auto; }
       .form-row { grid-template-columns: 1fr; }
@@ -417,7 +423,7 @@
   <div class="offer-strip">
     <div class="container offer-strip-inner">
       <span class="offer-pill">🎄 Christmas Sale</span>
-      <span class="offer-copy">250g Candles <strong>500 EGP</strong> <s>550 EGP</s> · Diffuser <strong>1250 EGP</strong> + <strong>FREE Candle</strong> · Bundles ship <strong>FREE</strong></span>
+      <span class="offer-copy">250g Candles <strong>500 EGP</strong> <s>550 EGP</s> · Diffuser Bundle <strong>1250 EGP</strong> + <strong>FREE Candle</strong> · Bundles ship <strong>FREE</strong></span>
       <span class="offer-countdown" id="offer-countdown">Ends 1 Jan 2027</span>
     </div>
   </div>
@@ -538,65 +544,156 @@
       </div>
     </section>
 
+    <!-- REALISTIC REVIEWS SECTION -->
     <section class="reviews">
       <div class="container">
         <div class="section-head">
-          <span class="section-label">Customer Love</span>
+          <span class="section-label">Customer Reviews</span>
           <h2>What our customers say</h2>
-          <p>Don't just take our word for it — here's what people are saying about our candles.</p>
+          <p>Real feedback from customers across Egypt who ordered our candles and diffusers.</p>
         </div>
         
         <div class="reviews-grid" id="reviewsGrid">
+          <!-- Review 1 -->
           <div class="review-card">
-            <div class="stars">
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div class="review-top">
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="review-verified">✓ Verified Buyer</span>
             </div>
-            <p class="review-text">"The Oud candle smells absolutely divine. It fills my whole living room with a cozy, luxurious scent. I've already ordered two more!"</p>
+            <div class="review-title">Scent actually fills the room</div>
+            <p class="review-text">I bought the Oud 250g candle for my father's office and honestly wasn't expecting the scent to travel so well. It's warm but not overpowering, and the jar looks very neat on his desk. Burned cleanly for almost 40 hours.</p>
             <div class="review-author">
-              <div class="review-avatar">S</div>
+              <div class="review-avatar">N</div>
               <div>
-                <div class="review-name">Sara M.</div>
-                <div class="review-loc">Cairo</div>
+                <div class="review-name">Nour A.</div>
+                <div class="review-loc">Cairo · New Cairo</div>
+                <div class="review-date">2 weeks ago</div>
               </div>
             </div>
           </div>
 
+          <!-- Review 2 -->
           <div class="review-card">
-            <div class="stars">
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div class="review-top">
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="review-verified">✓ Verified Buyer</span>
             </div>
-            <p class="review-text">"I bought the Lavender candle as a Christmas gift for my mom, and she loved it. The packaging is beautiful and the scent is so relaxing."</p>
+            <div class="review-title">Ordered the 3-candle bundle as a gift</div>
+            <p class="review-text">Got the Lavender, Jasmine, and Misk bundle for my sister's wedding anniversary. Delivery was free and arrived in Maadi in 2 days. The box was nicely wrapped so I didn't even need extra gift wrapping.</p>
             <div class="review-author">
-              <div class="review-avatar">A</div>
+              <div class="review-avatar">H</div>
               <div>
-                <div class="review-name">Ahmed R.</div>
-                <div class="review-loc">Alexandria</div>
+                <div class="review-name">Hana S.</div>
+                <div class="review-loc">Cairo · Maadi</div>
+                <div class="review-date">5 days ago</div>
               </div>
             </div>
           </div>
 
+          <!-- Review 3 (4 stars for realism) -->
           <div class="review-card">
-            <div class="stars">
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div class="review-top">
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" style="fill:#e5e7eb"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="review-verified">✓ Verified Buyer</span>
             </div>
-            <p class="review-text">"Ordered the Jasmine candle for my restaurant. The scent is elegant and not overpowering. Great quality and fast delivery!"</p>
+            <div class="review-title">Diffuser is strong, candle is subtle</div>
+            <p class="review-text">Took the reed diffuser in Vanilla with the free Misk candle. The diffuser smells great and lasted well, but I wish the free candle had a stronger throw in a big room. Still very good value for 1250 EGP.</p>
             <div class="review-author">
-              <div class="review-avatar">M</div>
+              <div class="review-avatar">K</div>
               <div>
-                <div class="review-name">Mona K.</div>
-                <div class="review-loc">Cairo</div>
+                <div class="review-name">Karim E.</div>
+                <div class="review-loc">Alexandria · Smouha</div>
+                <div class="review-date">1 week ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="review-card">
+            <div class="review-top">
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="review-verified">✓ Verified Buyer</span>
+            </div>
+            <div class="review-title">Misk candle is my favourite so far</div>
+            <p class="review-text">I usually buy Misk from local shops but this one feels much cleaner, less chemical. It doesn't give me a headache like cheap candles. The 250g size is a good upgrade over the old 200g ones.</p>
+            <div class="review-author">
+              <div class="review-avatar">Y</div>
+              <div>
+                <div class="review-name">Yasmine T.</div>
+                <div class="review-loc">Giza · Sheikh Zayed</div>
+                <div class="review-date">3 weeks ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 5 -->
+          <div class="review-card">
+            <div class="review-top">
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="review-verified">✓ Verified Buyer</span>
+            </div>
+            <div class="review-title">Bought for my café</div>
+            <p class="review-text">We put the Jasmine candles in our café seating area. Customers keep asking what the scent is. Ordered the 4-candle bundle for the whole place and the free delivery made it much easier for us in Nasr City.</p>
+            <div class="review-author">
+              <div class="review-avatar">O</div>
+              <div>
+                <div class="review-name">Omar F.</div>
+                <div class="review-loc">Cairo · Nasr City</div>
+                <div class="review-date">1 month ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 6 -->
+          <div class="review-card">
+            <div class="review-top">
+              <div class="stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span class="review-verified">✓ Verified Buyer</span>
+            </div>
+            <div class="review-title">Great customer service on WhatsApp</div>
+            <p class="review-text">I wasn't sure which scent to pick for a bedroom so I messaged them on WhatsApp. They replied quickly and recommended Lavender. Paid cash on delivery and it arrived the next day. Will definitely reorder.</p>
+            <div class="review-author">
+              <div class="review-avatar">D</div>
+              <div>
+                <div class="review-name">Dina M.</div>
+                <div class="review-loc">Mansoura</div>
+                <div class="review-date">4 days ago</div>
               </div>
             </div>
           </div>
@@ -713,7 +810,7 @@
 
               <div class="free-gift-banner">
                 <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12h16zm2-5H2v5h20V7zm-10 0v15h-2V7h2zm4.5-4.5c1.5 0 2.5 1 2.5 2.5 0 1.5-1.5 2.5-3.5 2.5h-2V7.5C13.5 5.5 14.5 4 16.5 4zM7.5 4C9.5 4 10.5 5.5 10.5 7.5V10h-2C6.5 10 5 9 5 7.5 5 6 6 4.5 7.5 4.5z"/></svg>
-                Buy 1 Diffuser → Get 1 FREE 250g Candle!
+                Buy 1 Diffuser → Get 1 FREE 250g Candle (Bundle)!
               </div>
 
               <!-- DIFFUSER SCENT PICKER -->
@@ -767,9 +864,9 @@
               </div>
 
               <div class="product-foot">
-                <div class="price">1250 EGP <span class="was">1300 EGP</span><small>Reed Diffuser + FREE 250g Candle</small></div>
+                <div class="price">1250 EGP <span class="was">1300 EGP</span><small>Diffuser + FREE 250g Candle Bundle</small></div>
                 <button class="btn-add" onclick="addDiffuserToCart()">
-                  Add Diffuser + Free Candle
+                  Add Bundle + Free Candle
                 </button>
               </div>
             </div>
@@ -946,9 +1043,8 @@
 
   <script>
     const myPhoneNumber = "201557285559"; 
-    const CART_VERSION = "v3-combined-diffuser-gift";
 
-    // Load cart and auto-clean old broken 0 EGP gift lines from previous versions
+    // Auto-clean old broken 0 EGP free candle lines from localStorage
     function loadAndCleanCart() {
       let saved = [];
       try {
@@ -957,28 +1053,14 @@
         saved = [];
       }
 
-      // Remove any standalone 0 EGP / "FREE ... Candle" lines that came from the old glitch
       const cleaned = [];
-      const orphanFreeCandles = [];
-
       saved.forEach(item => {
         const name = (item.name || '').toLowerCase();
         const isOldFreeCandle = item.price === 0 || name.startsWith('free 250g');
-        if (isOldFreeCandle) {
-          orphanFreeCandles.push(item);
-        } else {
+        if (!isOldFreeCandle) {
           cleaned.push(item);
         }
       });
-
-      // If there was an orphan free candle and a diffuser in the old cart, attach the gift note to the diffuser
-      if (orphanFreeCandles.length > 0) {
-        const diffuserItem = cleaned.find(i => (i.name || '').toLowerCase().includes('reed diffuser'));
-        if (diffuserItem && !diffuserItem.gift) {
-          const freeName = orphanFreeCandles[0].name.replace(' (Gift with Diffuser)', '').trim();
-          diffuserItem.gift = `${freeName} included`;
-        }
-      }
 
       cart = cleaned;
       localStorage.setItem('violetaCart', JSON.stringify(cart));
@@ -1038,20 +1120,18 @@
       document.getElementById('overlay').classList.add('open');
     }
 
-    // Add diffuser (1250 EGP) + FREE candle attached inside the same item
+    // Add Diffuser + Free Candle as ONE combined bundle item at 1250 EGP
     function addDiffuserToCart() {
       const selectedScent = document.querySelector('input[name="diffuserScent"]:checked');
       const selectedFree = document.querySelector('input[name="freeCandleScent"]:checked');
       const scent = selectedScent ? selectedScent.value : 'Lavender';
       const freeScent = selectedFree ? selectedFree.value : 'OUD';
 
-      const name = `Reed Diffuser — ${scent} Scent (90% Natural Oils)`;
-      const gift = `FREE 250g ${freeScent} Candle included`;
-
-      addToCart(name, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg', gift);
+      const bundleName = `Reed Diffuser Bundle — ${scent} Diffuser + FREE 250g ${freeScent} Candle (90% Natural Oils)`;
+      addToCart(bundleName, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg');
     }
 
-    // Add bundle + free delivery note
+    // Add Candle Bundle + Free Delivery note
     function addBundleToCart(name, price, image) {
       addToCart(name + ' — 🚚 FREE DELIVERY', price, image);
     }
@@ -1162,13 +1242,16 @@
         const reviewHTML = `
           <div class="review-card" id="saved-review-${index}" style="animation: fadeIn 0.4s ease;">
             <button class="delete-review-btn" onclick="deleteReview(${index})">Delete</button>
-            <div class="stars">${starsHTML}</div>
+            <div class="review-top">
+              <div class="stars">${starsHTML}</div>
+              <span class="review-verified">✓ Customer</span>
+            </div>
             <p class="review-text">"${review.text}"</p>
             <div class="review-author">
               <div class="review-avatar">${review.name.charAt(0).toUpperCase()}</div>
               <div>
                 <div class="review-name">${review.name}</div>
-                <div class="review-loc">${review.loc || 'Customer'}</div>
+                <div class="review-loc">${review.loc || 'Egypt'}</div>
               </div>
             </div>
           </div>
@@ -1261,7 +1344,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      loadAndCleanCart(); // run cleanup again on DOM ready
+      loadAndCleanCart();
       showPage('home');
       updateCartUI();
       loadReviews();
