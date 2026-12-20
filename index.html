@@ -1147,7 +1147,7 @@
       const currentTotal = b.OUD + b.LAVENDER + b.JASMINE + b.MISK;
 
       if (change > 0 && currentTotal >= b.max) {
-        return; // max reached
+        return;
       }
 
       const nextVal = b[scent] + change;
@@ -1317,32 +1317,57 @@
       overlay.classList.toggle('open');
     }
 
+    // CLEAR, EASY-TO-READ WHATSAPP CHECKOUT MESSAGE
     function checkoutWhatsApp() {
       if (cart.length === 0) {
         alert("Your cart is empty!");
         return;
       }
 
-      let message = `Hello Violeta for Decor! I would like to order:\n\n`;
+      let message = `🎄 *New Order — Violeta for Decor*\n`;
+      message += `━━━━━━━━━━━━━━━━━━\n\n`;
+      message += `🛒 *ORDER DETAILS:*\n\n`;
+
       let total = 0;
       let hasBundle = false;
-      
+      let orderNumber = 1;
+
       cart.forEach(item => {
         const lineTotal = item.price * item.quantity;
         total += lineTotal;
-        message += `🕯️ *${item.quantity}x ${item.name}* (${item.price} EGP each = ${lineTotal} EGP)\n`;
-        if (item.gift) {
-          message += `   🎁 ${item.gift}\n`;
+        const lowerName = item.name.toLowerCase();
+        if (lowerName.includes('bundle') || lowerName.includes('free delivery')) {
+          hasBundle = true;
         }
-        if (item.name.toLowerCase().includes('bundle')) hasBundle = true;
+
+        message += `*${orderNumber}. ${item.name}*\n`;
+        message += `   • Quantity: ${item.quantity}\n`;
+        message += `   • Price: ${item.price} EGP each\n`;
+        message += `   • Subtotal: ${lineTotal} EGP\n`;
+        if (item.gift) {
+          message += `   • 🎁 Gift: ${item.gift}\n`;
+        }
+        message += `\n`;
+        orderNumber++;
       });
 
-      message += `\n*Total: ${total.toFixed(0)} EGP*\n`;
+      message += `━━━━━━━━━━━━━━━━━━\n`;
+      message += `💰 *TOTAL: ${total.toFixed(0)} EGP*\n`;
+      message += `━━━━━━━━━━━━━━━━━━\n\n`;
+
       if (hasBundle) {
-        message += `🚚 *Delivery: FREE (included with bundle)*\n`;
+        message += `🚚 *Delivery: FREE* (included with your bundle)\n\n`;
+      } else {
+        message += `🚚 *Delivery:* To be confirmed\n\n`;
       }
-      message += `\nPlease let me know how I can pay with cash and arrange delivery.`;
-      
+
+      message += `📍 *Please reply with your details:*\n`;
+      message += `• Full Name:\n`;
+      message += `• Phone Number:\n`;
+      message += `• Delivery Address:\n`;
+      message += `• Preferred Delivery Time:\n\n`;
+      message += `Thank you for shopping with Violeta for Decor! 🕯️✨`;
+
       const whatsappUrl = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
     }
