@@ -148,8 +148,23 @@
     .bundle-visual.gold-theme ~ .bundle-body .bundle-tag { background: var(--red-soft); color: var(--red-dark); }
     .bundle-body h3 { font-size: 26px; line-height: 1.15; margin-bottom: 10px; }
     .bundle-body > p { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; }
-    .bundle-includes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .bundle-chip { background: var(--red-soft); border: 1px solid var(--border); color: var(--red-dark); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 100px; }
+
+    /* ---- BUNDLE CANDLE PICKER ---- */
+    .bundle-picker-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+    .bundle-picker-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .bundle-picker-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green-dark); }
+    .bundle-picker-count { font-size: 13px; font-weight: 700; color: var(--red-dark); background: #fff; border: 1px solid var(--border); padding: 3px 10px; border-radius: 100px; }
+    .bundle-picker-count.complete { background: var(--green-soft); color: var(--green-dark); border-color: #bbf7d0; }
+    .bundle-picker-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+    .bundle-picker-row:last-child { margin-bottom: 0; }
+    .bundle-picker-scent { font-size: 13.5px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .bundle-picker-scent img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+    .bundle-qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .bundle-qty-btn { width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font-weight: 800; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+    .bundle-qty-btn:hover:not(:disabled) { background: var(--green); border-color: var(--green); color: #fff; }
+    .bundle-qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .bundle-qty-val { font-size: 14px; font-weight: 800; min-width: 18px; text-align: center; color: var(--green-dark); }
+
     .bundle-perk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green-dark); background: var(--green-soft); border: 1px solid #bbf7d0; padding: 7px 14px; border-radius: 100px; margin-bottom: 20px; align-self: flex-start; }
     .bundle-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 18px; border-top: 1px dashed var(--border); margin-top: auto; }
     .bundle-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -171,7 +186,7 @@
     .serve-card h3 { font-size: 17px; margin-bottom: 6px; }
     .serve-card p { color: var(--muted); font-size: 13.5px; }
 
-    /* ---- REVIEWS ---- */
+    /* ---- REALISTIC REVIEWS ---- */
     .reviews { background: #fff; }
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
     .review-card { background: var(--red-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: transform 0.2s, box-shadow 0.2s; position: relative; }
@@ -889,21 +904,56 @@
             <div class="bundle-body">
               <span class="bundle-tag">🎁 Christmas Bundle</span>
               <h3>The 3-Candle Christmas Bundle</h3>
-              <p>Pick any three of our signature 250g scents — OUD, LAVENDER, JASMINE, or MISK — in one beautifully boxed set. The perfect Christmas gift or a complete home fragrance collection.</p>
-              <div class="bundle-includes">
-                <span class="bundle-chip">OUD</span>
-                <span class="bundle-chip">LAVENDER</span>
-                <span class="bundle-chip">JASMINE</span>
-                <span class="bundle-chip">MISK</span>
+              <p>Pick any three 250g scents — you can even choose the same scent more than once! Boxed beautifully as a Christmas gift.</p>
+              
+              <!-- 3-CANDLE PICKER -->
+              <div class="bundle-picker-box" id="picker-3">
+                <div class="bundle-picker-head">
+                  <span class="bundle-picker-title">Choose 3 Candles (can repeat):</span>
+                  <span class="bundle-picker-count" id="count-3">0 / 3</span>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt=""> OUD</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'OUD', -1)" id="b3-OUD-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b3-OUD-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'OUD', 1)">+</button>
+                  </div>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt=""> LAVENDER</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'LAVENDER', -1)" id="b3-LAVENDER-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b3-LAVENDER-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'LAVENDER', 1)">+</button>
+                  </div>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt=""> JASMINE</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'JASMINE', -1)" id="b3-JASMINE-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b3-JASMINE-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'JASMINE', 1)">+</button>
+                  </div>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/wTvXVxpJ/image-326.jpg" alt=""> MISK</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'MISK', -1)" id="b3-MISK-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b3-MISK-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'MISK', 1)">+</button>
+                  </div>
+                </div>
               </div>
+
               <div class="bundle-perk">🚚 Free Delivery Included — Ships at 0 EGP</div>
               <div class="bundle-foot">
                 <div class="bundle-price">
                   <span class="now">1350 EGP</span>
                   <span class="was">1650 EGP</span>
-                  <small>250g each · 40h burn · boxed set · FREE delivery</small>
+                  <small>3 × 250g candles · 40h burn each · FREE delivery</small>
                 </div>
-                <button class="btn-bundle" onclick="addBundleToCart('3-Candle Christmas Bundle (250g each - choose any 3: OUD / LAVENDER / JASMINE / MISK)', 1350, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
+                <button class="btn-bundle" onclick="addThreeBundleToCart()">
                   Add 3-Candle Bundle
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
@@ -926,21 +976,56 @@
             <div class="bundle-body">
               <span class="bundle-tag">⭐ Best Value · Full Set</span>
               <h3>The 4-Candle Christmas Bundle</h3>
-              <p>Get the complete collection — all four 250g signature scents (OUD, LAVENDER, JASMINE, and MISK) in one beautifully boxed set. Our biggest holiday saving and the ultimate gift.</p>
-              <div class="bundle-includes">
-                <span class="bundle-chip">OUD</span>
-                <span class="bundle-chip">LAVENDER</span>
-                <span class="bundle-chip">JASMINE</span>
-                <span class="bundle-chip">MISK</span>
+              <p>Pick any four 250g candles — repeat any scent as many times as you like! Our biggest holiday saving.</p>
+              
+              <!-- 4-CANDLE PICKER -->
+              <div class="bundle-picker-box" id="picker-4">
+                <div class="bundle-picker-head">
+                  <span class="bundle-picker-title">Choose 4 Candles (can repeat):</span>
+                  <span class="bundle-picker-count" id="count-4">0 / 4</span>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt=""> OUD</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'OUD', -1)" id="b4-OUD-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b4-OUD-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'OUD', 1)">+</button>
+                  </div>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt=""> LAVENDER</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'LAVENDER', -1)" id="b4-LAVENDER-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b4-LAVENDER-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'LAVENDER', 1)">+</button>
+                  </div>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt=""> JASMINE</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'JASMINE', -1)" id="b4-JASMINE-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b4-JASMINE-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'JASMINE', 1)">+</button>
+                  </div>
+                </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/wTvXVxpJ/image-326.jpg" alt=""> MISK</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'MISK', -1)" id="b4-MISK-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b4-MISK-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'MISK', 1)">+</button>
+                  </div>
+                </div>
               </div>
+
               <div class="bundle-perk">🚚 Free Delivery Included — Ships at 0 EGP</div>
               <div class="bundle-foot">
                 <div class="bundle-price">
                   <span class="now">1650 EGP</span>
                   <span class="was">2200 EGP</span>
-                  <small>250g each · 40h burn · complete boxed set · FREE delivery</small>
+                  <small>4 × 250g candles · 40h burn each · FREE delivery</small>
                 </div>
-                <button class="btn-bundle red-btn" onclick="addBundleToCart('4-Candle Christmas Bundle (250g each - OUD + LAVENDER + JASMINE + MISK)', 1650, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
+                <button class="btn-bundle red-btn" onclick="addFourBundleToCart()">
                   Add 4-Candle Bundle
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
@@ -1044,6 +1129,87 @@
   <script>
     const myPhoneNumber = "201557285559"; 
 
+    // Bundle selections state
+    const bundleSelection = {
+      b3: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 3 },
+      b4: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 4 }
+    };
+
+    const candleImages = {
+      'OUD': 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg',
+      'LAVENDER': 'https://i.postimg.cc/YSRR50M7/image-317.jpg',
+      'JASMINE': 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg',
+      'MISK': 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg'
+    };
+
+    function updateBundleQty(bundleId, scent, change) {
+      const b = bundleSelection[bundleId];
+      const currentTotal = b.OUD + b.LAVENDER + b.JASMINE + b.MISK;
+
+      if (change > 0 && currentTotal >= b.max) {
+        return; // max reached
+      }
+
+      const nextVal = b[scent] + change;
+      if (nextVal < 0) return;
+
+      b[scent] = nextVal;
+      refreshBundleUI(bundleId);
+    }
+
+    function refreshBundleUI(bundleId) {
+      const b = bundleSelection[bundleId];
+      const total = b.OUD + b.LAVENDER + b.JASMINE + b.MISK;
+
+      ['OUD', 'LAVENDER', 'JASMINE', 'MISK'].forEach(scent => {
+        const valEl = document.getElementById(`${bundleId}-${scent}-val`);
+        const minusBtn = document.getElementById(`${bundleId}-${scent}-minus`);
+        if (valEl) valEl.textContent = b[scent];
+        if (minusBtn) minusBtn.disabled = b[scent] <= 0;
+      });
+
+      const countEl = document.getElementById(`count-${bundleId === 'b3' ? '3' : '4'}`);
+      if (countEl) {
+        countEl.textContent = `${total} / ${b.max}`;
+        if (total === b.max) {
+          countEl.classList.add('complete');
+        } else {
+          countEl.classList.remove('complete');
+        }
+      }
+    }
+
+    function buildBundleSummary(bundleId) {
+      const b = bundleSelection[bundleId];
+      const parts = [];
+      ['OUD', 'LAVENDER', 'JASMINE', 'MISK'].forEach(scent => {
+        if (b[scent] > 0) {
+          parts.push(`${b[scent]}x ${scent}`);
+        }
+      });
+      return parts.join(' + ');
+    }
+
+    function addThreeBundleToCart() {
+      const total = bundleSelection.b3.OUD + bundleSelection.b3.LAVENDER + bundleSelection.b3.JASMINE + bundleSelection.b3.MISK;
+      if (total !== 3) {
+        alert('Please choose exactly 3 candles for the 3-Candle Bundle. You can select the same scent multiple times.');
+        return;
+      }
+      const summary = buildBundleSummary('b3');
+      addToCart(`3-Candle Christmas Bundle (${summary}) — 🚚 FREE DELIVERY`, 1350, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg');
+    }
+
+    function addFourBundleToCart() {
+      const total = bundleSelection.b4.OUD + bundleSelection.b4.LAVENDER + bundleSelection.b4.JASMINE + bundleSelection.b4.MISK;
+      if (total !== 4) {
+        alert('Please choose exactly 4 candles for the 4-Candle Bundle. You can select the same scent multiple times.');
+        return;
+      }
+      const summary = buildBundleSummary('b4');
+      addToCart(`4-Candle Christmas Bundle (${summary}) — 🚚 FREE DELIVERY`, 1650, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg');
+    }
+
     // Auto-clean old broken 0 EGP free candle lines from localStorage
     function loadAndCleanCart() {
       let saved = [];
@@ -1129,11 +1295,6 @@
 
       const bundleName = `Reed Diffuser Bundle — ${scent} Diffuser + FREE 250g ${freeScent} Candle (90% Natural Oils)`;
       addToCart(bundleName, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg');
-    }
-
-    // Add Candle Bundle + Free Delivery note
-    function addBundleToCart(name, price, image) {
-      addToCart(name + ' — 🚚 FREE DELIVERY', price, image);
     }
 
     function changeQty(index, change) {
@@ -1350,6 +1511,8 @@
       loadReviews();
       startOfferCountdown();
       createSnow();
+      refreshBundleUI('b3');
+      refreshBundleUI('b4');
     });
   </script>
 </body>
