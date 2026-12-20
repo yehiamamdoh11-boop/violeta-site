@@ -1179,6 +1179,13 @@
       }
     }
 
+    function resetBundlePickers() {
+      bundleSelection.b3 = { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 3 };
+      bundleSelection.b4 = { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 4 };
+      refreshBundleUI('b3');
+      refreshBundleUI('b4');
+    }
+
     function buildBundleSummary(bundleId) {
       const b = bundleSelection[bundleId];
       const parts = [];
@@ -1317,7 +1324,7 @@
       overlay.classList.toggle('open');
     }
 
-    // CLEAR, EASY-TO-READ WHATSAPP CHECKOUT MESSAGE
+    // CLEAR WHATSAPP CHECKOUT + AUTO-RESET CART AFTER CHECKOUT
     function checkoutWhatsApp() {
       if (cart.length === 0) {
         alert("Your cart is empty!");
@@ -1370,6 +1377,16 @@
 
       const whatsappUrl = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
+
+      // --- AUTO RESET CART AFTER CHECKOUT ---
+      cart = [];
+      localStorage.setItem('violetaCart', JSON.stringify(cart));
+      updateCartUI();
+      resetBundlePickers();
+
+      // Close drawer + overlay automatically
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
     }
 
     function showPage(pageId) {
