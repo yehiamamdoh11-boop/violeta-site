@@ -154,8 +154,8 @@
     .bundle-visual { position: relative; background: linear-gradient(150deg, var(--green-dark), var(--green) 55%, #4d9a5f); display: flex; align-items: center; justify-content: center; padding: 36px; min-height: 250px; }
     .bundle-visual.gold-theme { background: linear-gradient(150deg, #7f1d1d, #b91c1c 55%, #dc2626); }
     .bundle-visual::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 15%, rgba(255,255,255,0.18), transparent 55%); }
-    .bundle-stack { position: relative; display: flex; gap: 10px; z-index: 1; justify-content: center; flex-wrap: wrap; }
-    .bundle-stack img { width: 76px; height: 76px; object-fit: cover; border-radius: 14px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 28px rgba(0,0,0,0.22); background: #fff; }
+    .bundle-stack { position: relative; display: flex; gap: 8px; z-index: 1; justify-content: center; flex-wrap: wrap; }
+    .bundle-stack img { width: 62px; height: 62px; object-fit: cover; border-radius: 12px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 28px rgba(0,0,0,0.22); background: #fff; }
     .bundle-stack img:nth-child(1) { transform: rotate(-6deg) translateY(6px); }
     .bundle-stack img:nth-child(2) { transform: rotate(3deg) translateY(-6px); z-index: 2; }
     .bundle-stack img:nth-child(3) { transform: rotate(-2deg) translateY(8px); }
@@ -232,8 +232,15 @@
     .btn-review-cta:hover { background: var(--red); color: #fff; }
     
     .products { background: #fff5ef; padding-top: 64px; }
-    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    /* 5 candles layout: 3 on top, 2 centered below */
+    .product-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+    .product-grid .product-card { grid-column: span 2; }
+    .product-grid .product-card:nth-child(4) { grid-column: 2 / span 2; }
+    .product-grid .product-card:nth-child(5) { grid-column: 4 / span 2; }
+
     .product-grid.single-highlight { grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content: center; }
+    .product-grid.single-highlight .product-card { grid-column: auto; }
+
     .product-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
     .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(127, 29, 29, 0.22); }
     .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--red-soft); position: relative; }
@@ -401,6 +408,7 @@
       .hero-actions { justify-content: center; }
       .hero-visual { max-width: 400px; margin: 0 auto; }
       .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-grid .product-card { grid-column: auto !important; }
       .serve-grid { grid-template-columns: repeat(2, 1fr); }
       .reviews-grid { grid-template-columns: repeat(2, 1fr); }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -466,7 +474,7 @@
   <div class="offer-strip">
     <div class="container offer-strip-inner">
       <span class="offer-pill">🎄 Christmas Sale</span>
-      <span class="offer-copy">250g Candles <strong>500 EGP</strong> <s>550 EGP</s> · Diffuser Bundle <strong>1250 EGP</strong> + <strong>FREE Candle</strong> · Bundles ship <strong>FREE</strong></span>
+      <span class="offer-copy">300g Candles <strong>500 EGP</strong> <s>550 EGP</s> · Diffuser Bundle <strong>1250 EGP</strong> + <strong>FREE Candle</strong> · Bundles ship <strong>FREE</strong></span>
       <span class="offer-countdown" id="offer-countdown">Ends 1 Jan 2027</span>
     </div>
   </div>
@@ -605,12 +613,11 @@
                 <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               </div>
               <span class="review-verified">✓ Verified Buyer</span>
             </div>
             <div class="review-title">Scent actually fills the room</div>
-            <p class="review-text">I bought the Oud 250g candle for my father's office and honestly wasn't expecting the scent to travel so well. It's warm but not overpowering, and the jar looks very neat on his desk. Burned cleanly for almost 40 hours.</p>
+            <p class="review-text">I bought the Oud 300g candle for my father's office and honestly wasn't expecting the scent to travel so well. It's warm but not overpowering, and the jar looks very neat on his desk. Burned cleanly for almost 45 hours.</p>
             <div class="review-author">
               <div class="review-avatar">N</div>
               <div>
@@ -682,7 +689,7 @@
               <span class="review-verified">✓ Verified Buyer</span>
             </div>
             <div class="review-title">Misk candle is my favourite so far</div>
-            <p class="review-text">I usually buy Misk from local shops but this one feels much cleaner, less chemical. It doesn't give me a headache like cheap candles. The 250g size is a good upgrade over the old 200g ones.</p>
+            <p class="review-text">I usually buy Misk from local shops but this one feels much cleaner, less chemical. It doesn't give me a headache like cheap candles. The 300g size is a good upgrade over the old 200g ones.</p>
             <div class="review-author">
               <div class="review-avatar">Y</div>
               <div>
@@ -755,9 +762,10 @@
         <div class="section-head">
           <span class="section-label">🎄 Our Christmas Collection</span>
           <h2>Signature candles</h2>
-          <p>Each 250g candle is hand-poured with premium soy wax and phthalate-free fragrance oils. Choose a favourite or ask us to create something custom.</p>
+          <p>Each 300g candle is hand-poured with premium soy wax and phthalate-free fragrance oils. Choose a favourite or ask us to create something custom.</p>
         </div>
         <div class="product-grid">
+          <!-- OUD -->
           <div class="product-card">
             <div class="product-thumb">
               <span class="product-badge">Christmas Sale · Save 50 EGP</span>
@@ -768,13 +776,14 @@
               <h3>OUD</h3>
               <p class="product-desc">Rich, woody, and warm. A luxurious scent that brings depth and elegance to any room.</p>
               <div class="product-foot">
-                <div class="price">500 EGP <span class="was">550 EGP</span><small>250g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('OUD Candle (250g)', 500, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
+                <div class="price">500 EGP <span class="was">550 EGP</span><small>300g · 45h burn</small></div>
+                <button class="btn-add" onclick="addToCart('OUD Candle (300g)', 500, 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg')">
                   Add to Cart
                 </button>
               </div>
             </div>
           </div>
+          <!-- LAVENDER -->
           <div class="product-card">
             <div class="product-thumb">
               <span class="product-badge">Christmas Sale · Save 50 EGP</span>
@@ -785,13 +794,14 @@
               <h3>LAVENDER</h3>
               <p class="product-desc">Calming lavender with a hint of vanilla. Perfect for bedrooms and relaxation spaces.</p>
               <div class="product-foot">
-                <div class="price">500 EGP <span class="was">550 EGP</span><small>250g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Lavender Candle (250g)', 500, 'https://i.postimg.cc/YSRR50M7/image-317.jpg')">
+                <div class="price">500 EGP <span class="was">550 EGP</span><small>300g · 45h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Lavender Candle (300g)', 500, 'https://i.postimg.cc/YSRR50M7/image-317.jpg')">
                   Add to Cart
                 </button>
               </div>
             </div>
           </div>
+          <!-- JASMINE -->
           <div class="product-card">
             <div class="product-thumb">
               <span class="product-badge">Christmas Sale · Save 50 EGP</span>
@@ -802,13 +812,14 @@
               <h3>JASMINE</h3>
               <p class="product-desc">Floral and delicate. Beautiful for weddings, gifts, and special occasions.</p>
               <div class="product-foot">
-                <div class="price">500 EGP <span class="was">550 EGP</span><small>250g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Jasmine Candle (250g)', 500, 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg')">
+                <div class="price">500 EGP <span class="was">550 EGP</span><small>300g · 45h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Jasmine Candle (300g)', 500, 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg')">
                   Add to Cart
                 </button>
               </div>
             </div>
           </div>
+          <!-- MISK -->
           <div class="product-card">
             <div class="product-thumb">
               <span class="product-badge">Christmas Sale · Save 50 EGP</span>
@@ -819,8 +830,26 @@
               <h3>MISK</h3>
               <p class="product-desc">Soft, warm, and comforting. A timeless classic scent made with natural essential oils.</p>
               <div class="product-foot">
-                <div class="price">500 EGP <span class="was">550 EGP</span><small>250g · 40h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Misk Candle (250g)', 500, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
+                <div class="price">500 EGP <span class="was">550 EGP</span><small>300g · 45h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Misk Candle (300g)', 500, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg')">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- VANILLA -->
+          <div class="product-card">
+            <div class="product-thumb">
+              <span class="product-badge">Christmas Sale · Save 50 EGP</span>
+              <img src="https://i.postimg.cc/gkxmrptj/image-312.jpg" alt="Vanilla candle by Violeta for Decor">
+            </div>
+            <div class="product-body">
+              <span class="product-tag">Sweet</span>
+              <h3>VANILLA</h3>
+              <p class="product-desc">Warm, sweet, and cosy. A comforting classic scent that fills the home with a festive feel.</p>
+              <div class="product-foot">
+                <div class="price">500 EGP <span class="was">550 EGP</span><small>300g · 45h burn</small></div>
+                <button class="btn-add" onclick="addToCart('Vanilla Candle (300g)', 500, 'https://i.postimg.cc/gkxmrptj/image-312.jpg')">
                   Add to Cart
                 </button>
               </div>
@@ -832,7 +861,7 @@
         <div class="section-head" style="margin-top: 72px; margin-bottom: 20px;">
           <span class="section-label">✨ New Arrival</span>
           <h2>Reed Diffusers</h2>
-          <p>Long-lasting home fragrance with natural essential oils. Choose your favourite scent — and get a <strong>FREE 250g candle of your choice</strong> with every diffuser!</p>
+          <p>Long-lasting home fragrance with natural essential oils. Choose your favourite scent — and get a <strong>FREE 300g candle of your choice</strong> with every diffuser!</p>
         </div>
 
         <!-- 90% NATURAL OIL NOTE ABOVE DIFFUSER -->
@@ -853,7 +882,7 @@
 
               <div class="free-gift-banner">
                 <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12h16zm2-5H2v5h20V7zm-10 0v15h-2V7h2zm4.5-4.5c1.5 0 2.5 1 2.5 2.5 0 1.5-1.5 2.5-3.5 2.5h-2V7.5C13.5 5.5 14.5 4 16.5 4zM7.5 4C9.5 4 10.5 5.5 10.5 7.5V10h-2C6.5 10 5 9 5 7.5 5 6 6 4.5 7.5 4.5z"/></svg>
-                Buy 1 Diffuser → Get 1 FREE 250g Candle (Bundle)!
+                Buy 1 Diffuser → Get 1 FREE 300g Candle (Bundle)!
               </div>
 
               <!-- DIFFUSER SCENT PICKER -->
@@ -903,11 +932,15 @@
                     <input type="radio" name="freeCandleScent" value="MISK">
                     <span>MISK</span>
                   </label>
+                  <label class="scent-pill">
+                    <input type="radio" name="freeCandleScent" value="VANILLA">
+                    <span>VANILLA</span>
+                  </label>
                 </div>
               </div>
 
               <div class="product-foot">
-                <div class="price">1250 EGP <span class="was">1300 EGP</span><small>Diffuser + FREE 250g Candle Bundle</small></div>
+                <div class="price">1250 EGP <span class="was">1300 EGP</span><small>Diffuser + FREE 300g Candle Bundle</small></div>
                 <button class="btn-add" onclick="addDiffuserToCart()">
                   Add Bundle + Free Candle
                 </button>
@@ -927,12 +960,14 @@
                 <img src="https://i.postimg.cc/Y2nV4ncG/image-321.jpg" alt="OUD candle">
                 <img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt="Lavender candle">
                 <img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt="Jasmine candle">
+                <img src="https://i.postimg.cc/wTvXVxpJ/image-326.jpg" alt="Misk candle">
+                <img src="https://i.postimg.cc/gkxmrptj/image-312.jpg" alt="Vanilla candle">
               </div>
             </div>
             <div class="bundle-body">
               <span class="bundle-tag">🎁 Christmas Bundle</span>
               <h3>The 3-Candle Christmas Bundle</h3>
-              <p>Pick any three 250g scents — you can even choose the same scent more than once! Boxed beautifully as a Christmas gift.</p>
+              <p>Pick any three 300g scents — you can even choose the same scent more than once! Boxed beautifully as a Christmas gift.</p>
               
               <!-- 3-CANDLE PICKER -->
               <div class="bundle-picker-box" id="picker-3">
@@ -972,6 +1007,14 @@
                     <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'MISK', 1)">+</button>
                   </div>
                 </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/gkxmrptj/image-312.jpg" alt=""> VANILLA</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'VANILLA', -1)" id="b3-VANILLA-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b3-VANILLA-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'VANILLA', 1)">+</button>
+                  </div>
+                </div>
               </div>
 
               <div class="bundle-perk">🚚 Free Delivery Included — Ships at 0 EGP</div>
@@ -979,7 +1022,7 @@
                 <div class="bundle-price">
                   <span class="now">1350 EGP</span>
                   <span class="was">1650 EGP</span>
-                  <small>3 × 250g candles · 40h burn each · FREE delivery</small>
+                  <small>3 × 300g candles · 45h burn each · FREE delivery</small>
                 </div>
                 <button class="btn-bundle" onclick="addThreeBundleToCart()">
                   Add 3-Candle Bundle
@@ -999,12 +1042,13 @@
                 <img src="https://i.postimg.cc/YSRR50M7/image-317.jpg" alt="Lavender candle">
                 <img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt="Jasmine candle">
                 <img src="https://i.postimg.cc/wTvXVxpJ/image-326.jpg" alt="Misk candle">
+                <img src="https://i.postimg.cc/gkxmrptj/image-312.jpg" alt="Vanilla candle">
               </div>
             </div>
             <div class="bundle-body">
               <span class="bundle-tag">⭐ Best Value · Full Set</span>
               <h3>The 4-Candle Christmas Bundle</h3>
-              <p>Pick any four 250g candles — repeat any scent as many times as you like! Our biggest holiday saving.</p>
+              <p>Pick any four 300g candles — repeat any scent as many times as you like! Our biggest holiday saving.</p>
               
               <!-- 4-CANDLE PICKER -->
               <div class="bundle-picker-box" id="picker-4">
@@ -1044,6 +1088,14 @@
                     <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'MISK', 1)">+</button>
                   </div>
                 </div>
+                <div class="bundle-picker-row">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/gkxmrptj/image-312.jpg" alt=""> VANILLA</span>
+                  <div class="bundle-qty-ctrl">
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'VANILLA', -1)" id="b4-VANILLA-minus" disabled>−</button>
+                    <span class="bundle-qty-val" id="b4-VANILLA-val">0</span>
+                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'VANILLA', 1)">+</button>
+                  </div>
+                </div>
               </div>
 
               <div class="bundle-perk">🚚 Free Delivery Included — Ships at 0 EGP</div>
@@ -1051,7 +1103,7 @@
                 <div class="bundle-price">
                   <span class="now">1650 EGP</span>
                   <span class="was">2200 EGP</span>
-                  <small>4 × 250g candles · 40h burn each · FREE delivery</small>
+                  <small>4 × 300g candles · 45h burn each · FREE delivery</small>
                 </div>
                 <button class="btn-bundle red-btn" onclick="addFourBundleToCart()">
                   Add 4-Candle Bundle
@@ -1157,22 +1209,23 @@
   <script>
     const myPhoneNumber = "201557285559"; 
 
-    // Bundle selections state
+    // Bundle selections state — includes VANILLA now (5 scents)
     const bundleSelection = {
-      b3: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 3 },
-      b4: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 4 }
+      b3: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, VANILLA: 0, max: 3 },
+      b4: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, VANILLA: 0, max: 4 }
     };
 
     const candleImages = {
       'OUD': 'https://i.postimg.cc/Y2nV4ncG/image-321.jpg',
       'LAVENDER': 'https://i.postimg.cc/YSRR50M7/image-317.jpg',
       'JASMINE': 'https://i.postimg.cc/mgQ8SVnk/image-278.jpg',
-      'MISK': 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg'
+      'MISK': 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg',
+      'VANILLA': 'https://i.postimg.cc/gkxmrptj/image-312.jpg'
     };
 
     function updateBundleQty(bundleId, scent, change) {
       const b = bundleSelection[bundleId];
-      const currentTotal = b.OUD + b.LAVENDER + b.JASMINE + b.MISK;
+      const currentTotal = b.OUD + b.LAVENDER + b.JASMINE + b.MISK + b.VANILLA;
 
       if (change > 0 && currentTotal >= b.max) {
         return;
@@ -1187,9 +1240,9 @@
 
     function refreshBundleUI(bundleId) {
       const b = bundleSelection[bundleId];
-      const total = b.OUD + b.LAVENDER + b.JASMINE + b.MISK;
+      const total = b.OUD + b.LAVENDER + b.JASMINE + b.MISK + b.VANILLA;
 
-      ['OUD', 'LAVENDER', 'JASMINE', 'MISK'].forEach(scent => {
+      ['OUD', 'LAVENDER', 'JASMINE', 'MISK', 'VANILLA'].forEach(scent => {
         const valEl = document.getElementById(`${bundleId}-${scent}-val`);
         const minusBtn = document.getElementById(`${bundleId}-${scent}-minus`);
         if (valEl) valEl.textContent = b[scent];
@@ -1208,8 +1261,8 @@
     }
 
     function resetBundlePickers() {
-      bundleSelection.b3 = { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 3 };
-      bundleSelection.b4 = { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, max: 4 };
+      bundleSelection.b3 = { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, VANILLA: 0, max: 3 };
+      bundleSelection.b4 = { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, VANILLA: 0, max: 4 };
       refreshBundleUI('b3');
       refreshBundleUI('b4');
     }
@@ -1217,7 +1270,7 @@
     function buildBundleSummary(bundleId) {
       const b = bundleSelection[bundleId];
       const parts = [];
-      ['OUD', 'LAVENDER', 'JASMINE', 'MISK'].forEach(scent => {
+      ['OUD', 'LAVENDER', 'JASMINE', 'MISK', 'VANILLA'].forEach(scent => {
         if (b[scent] > 0) {
           parts.push(`${b[scent]}x ${scent}`);
         }
@@ -1226,7 +1279,7 @@
     }
 
     function addThreeBundleToCart() {
-      const total = bundleSelection.b3.OUD + bundleSelection.b3.LAVENDER + bundleSelection.b3.JASMINE + bundleSelection.b3.MISK;
+      const total = bundleSelection.b3.OUD + bundleSelection.b3.LAVENDER + bundleSelection.b3.JASMINE + bundleSelection.b3.MISK + bundleSelection.b3.VANILLA;
       if (total !== 3) {
         alert('Please choose exactly 3 candles for the 3-Candle Bundle. You can select the same scent multiple times.');
         return;
@@ -1236,7 +1289,7 @@
     }
 
     function addFourBundleToCart() {
-      const total = bundleSelection.b4.OUD + bundleSelection.b4.LAVENDER + bundleSelection.b4.JASMINE + bundleSelection.b4.MISK;
+      const total = bundleSelection.b4.OUD + bundleSelection.b4.LAVENDER + bundleSelection.b4.JASMINE + bundleSelection.b4.MISK + bundleSelection.b4.VANILLA;
       if (total !== 4) {
         alert('Please choose exactly 4 candles for the 4-Candle Bundle. You can select the same scent multiple times.');
         return;
@@ -1328,7 +1381,7 @@
       const scent = selectedScent ? selectedScent.value : 'Lavender';
       const freeScent = selectedFree ? selectedFree.value : 'OUD';
 
-      const bundleName = `Reed Diffuser Bundle — ${scent} Diffuser + FREE 250g ${freeScent} Candle (90% Natural Oils)`;
+      const bundleName = `Reed Diffuser Bundle — ${scent} Diffuser + FREE 300g ${freeScent} Candle (90% Natural Oils)`;
       addToCart(bundleName, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg');
     }
 
