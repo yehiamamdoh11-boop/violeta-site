@@ -609,7 +609,7 @@
       </div>
     </section>
 
-    <!-- REAL REVIEWS ONLY -->
+    <!-- DYNAMIC REVIEWS -->
     <section class="reviews">
       <div class="container">
         <div class="section-head">
@@ -618,30 +618,7 @@
           <p>Real feedback from our customers.</p>
         </div>
         
-        <div class="reviews-grid" id="reviewsGrid">
-          <!-- Your real review -->
-          <div class="review-card">
-            <div class="review-top">
-              <div class="stars">
-                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              </div>
-              <span class="review-verified">✓ Verified Buyer</span>
-            </div>
-            <div class="review-title">Beyond expectations 🥹✨</div>
-            <p class="review-text">بجد مش قادرة أوصف قد إيه انبهرت بالاوردر 🥹✨<br>الشمع الرملي والشمع العادي تحفة بجد وجودة الخامات حلوه اوي 🤍<br>والـ packaging تحفه والتفاصيل الصغيرة والاهتمام بكل حاجة مخلّي المنتج واضح قد إيه فيه حب وتعب 🫶<br>مستنية أجرب باقي الحاجات قريب 😍</p>
-            <div class="review-author">
-              <div class="review-avatar">V</div>
-              <div>
-                <div class="review-name">Verified Customer</div>
-                <div class="review-loc">Cairo</div>
-                <div class="review-date">Just now</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
 
         <div class="review-cta-container">
           <button class="btn-review-cta" onclick="toggleReviewModal()">Write a Review</button>
@@ -1142,6 +1119,18 @@
   <script>
     const myPhoneNumber = "201557285559"; 
 
+    // Default real review (always shown)
+    const DEFAULT_REVIEWS = [
+      {
+        name: "Verified Customer",
+        loc: "Cairo",
+        stars: 5,
+        text: "بجد مش قادرة أوصف قد إيه انبهرت بالاوردر 🥹✨\nالشمع الرملي والشمع العادي تحفة بجد وجودة الخامات حلوه اوي 🤍\nوالـ packaging تحفه والتفاصيل الصغيرة والاهتمام بكل حاجة مخلّي المنتج واضح قد إيه فيه حب وتعب 🫶\nمستنية أجرب باقي الحاجات قريب 😍",
+        title: "Beyond expectations 🥹✨",
+        isDefault: true
+      }
+    ];
+
     // Bundle selections state — includes VANILLA and TULIP (6 scents)
     const bundleSelection = {
       b3: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, VANILLA: 0, TULIP: 0, max: 3 },
@@ -1268,7 +1257,7 @@
       }, 0);
     }
 
-    // AUTO BUNDLE: no longer blocked by explicit bundles in the cart
+    // AUTO BUNDLE: works alongside manual bundles (no blocking)
     function calculateAutoBundleDiscount() {
       const count = getSingleCandleCount();
       if (count === 3) {
@@ -1492,32 +1481,42 @@
       document.getElementById('reviewModal').classList.toggle('open');
     }
 
-    function loadReviews() {
-      const savedReviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
+    // ===== DYNAMIC REVIEWS (NO RELOAD) =====
+    function renderReviews() {
       const reviewsGrid = document.getElementById('reviewsGrid');
-      
-      savedReviews.forEach((review, index) => {
+      const savedReviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
+      const allReviews = [...DEFAULT_REVIEWS, ...savedReviews];
+
+      reviewsGrid.innerHTML = '';
+
+      allReviews.forEach((review, index) => {
         let starsHTML = '';
-        for(let i=0; i<5; i++) {
-          if(i < review.stars) {
+        for (let i = 0; i < 5; i++) {
+          if (i < (review.stars || 5)) {
             starsHTML += `<svg viewBox="0 0 24 24" style="fill: #d4a017;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
           } else {
             starsHTML += `<svg viewBox="0 0 24 24" style="fill: #e5e7eb;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
           }
         }
 
+        const isDefault = review.isDefault === true;
+        const deleteBtn = !isDefault
+          ? `<button class="delete-review-btn" onclick="deleteReview(${index - DEFAULT_REVIEWS.length})">Delete</button>`
+          : '';
+
         const reviewHTML = `
-          <div class="review-card" id="saved-review-${index}" style="animation: fadeIn 0.4s ease;">
-            <button class="delete-review-btn" onclick="deleteReview(${index})">Delete</button>
+          <div class="review-card" style="animation: fadeIn 0.4s ease;">
+            ${deleteBtn}
             <div class="review-top">
               <div class="stars">${starsHTML}</div>
-              <span class="review-verified">✓ Customer</span>
+              <span class="review-verified">✓ Verified Buyer</span>
             </div>
-            <p class="review-text">${review.text}</p>
+            ${review.title ? `<div class="review-title">${review.title}</div>` : ''}
+            <p class="review-text">${(review.text || '').replace(/\n/g, '<br>')}</p>
             <div class="review-author">
-              <div class="review-avatar">${review.name.charAt(0).toUpperCase()}</div>
+              <div class="review-avatar">${(review.name || 'A').charAt(0).toUpperCase()}</div>
               <div>
-                <div class="review-name">${review.name}</div>
+                <div class="review-name">${review.name || 'Customer'}</div>
                 <div class="review-loc">${review.loc || 'Egypt'}</div>
               </div>
             </div>
@@ -1533,24 +1532,31 @@
       const loc = this.revLoc.value.trim();
       const stars = parseInt(this.revStars.value);
       const text = this.revText.value.trim();
-      
+
       if (!name || !text) return alert('Please fill in your name and review.');
-      
-      let reviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
-      reviews.push({ name, loc, stars, text });
-      localStorage.setItem('violetaReviews', JSON.stringify(reviews));
-      
+
+      const savedReviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
+      savedReviews.push({
+        name,
+        loc: loc || 'Egypt',
+        stars,
+        text,
+        title: '',
+        isDefault: false
+      });
+      localStorage.setItem('violetaReviews', JSON.stringify(savedReviews));
+
       this.reset();
       toggleReviewModal();
-      window.location.reload(); 
+      renderReviews();
     });
 
     function deleteReview(index) {
-      if(confirm("Are you sure you want to delete this review?")) {
-        let reviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
-        reviews.splice(index, 1);
-        localStorage.setItem('violetaReviews', JSON.stringify(reviews));
-        window.location.reload();
+      if (confirm("Are you sure you want to delete this review?")) {
+        const savedReviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
+        savedReviews.splice(index, 1);
+        localStorage.setItem('violetaReviews', JSON.stringify(savedReviews));
+        renderReviews();
       }
     }
 
@@ -1612,7 +1618,7 @@
       loadAndCleanCart();
       showPage('home');
       updateCartUI();
-      loadReviews();
+      renderReviews();
       startOfferCountdown();
       createSnow();
       refreshBundleUI('b3');
