@@ -396,6 +396,24 @@
     .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
     .overlay.open { display: block; }
 
+    /* ---- AUTO BUNDLE NOTICE IN CART ---- */
+    .auto-bundle-notice {
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      color: var(--green-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .auto-bundle-notice.show { display: flex; }
+    .auto-bundle-notice .emoji { font-size: 16px; line-height: 1.2; }
+
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
@@ -466,7 +484,7 @@
   <div class="offer-strip">
     <div class="container offer-strip-inner">
       <span class="offer-pill">🎄 Christmas Sale</span>
-      <span class="offer-copy">300g Candles <strong>500 EGP</strong> <s>550 EGP</s> · Diffuser Bundle <strong>1250 EGP</strong> + <strong>FREE Candle</strong> · Bundles ship <strong>FREE</strong></span>
+      <span class="offer-copy">300g Candles <strong>500 EGP</strong> <s>550 EGP</s> · Add 3 or 4 candles → <strong>Bundle Price + FREE Delivery</strong></span>
       <span class="offer-countdown" id="offer-countdown">Ends 1 Jan 2027</span>
     </div>
   </div>
@@ -481,6 +499,10 @@
       <p style="color: var(--muted); text-align: center; margin-top: 20px;">Your cart is empty.</p>
     </div>
     <div class="cart-footer">
+      <div id="autoBundleNotice" class="auto-bundle-notice">
+        <span class="emoji">✅</span>
+        <span id="autoBundleNoticeText"></span>
+      </div>
       <div class="cart-total">
         <span>Total:</span>
         <span id="cart-total-price">0 EGP</span>
@@ -605,7 +627,6 @@
                 <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               </div>
               <span class="review-verified">✓ Verified Buyer</span>
             </div>
@@ -635,7 +656,7 @@
         <div class="section-head">
           <span class="section-label">🎄 Our Christmas Collection</span>
           <h2>Signature candles</h2>
-          <p>Each 300g candle is hand-poured with premium soy wax and phthalate-free fragrance oils. Choose a favourite or ask us to create something custom.</p>
+          <p>Each 300g candle is hand-poured with premium soy wax and phthalate-free fragrance oils. Add 3 or 4 candles to your cart and the bundle price + free delivery apply automatically!</p>
         </div>
         <div class="product-grid">
           <!-- OUD -->
@@ -1198,7 +1219,7 @@
         return;
       }
       const summary = buildBundleSummary('b3');
-      addToCart(`3-Candle Christmas Bundle (${summary}) — 🚚 FREE DELIVERY`, 1350, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg');
+      addToCart(`3-Candle Christmas Bundle (${summary}) — 🚚 FREE DELIVERY`, 1350, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg', null, 'bundle3');
     }
 
     function addFourBundleToCart() {
@@ -1208,7 +1229,7 @@
         return;
       }
       const summary = buildBundleSummary('b4');
-      addToCart(`4-Candle Christmas Bundle (${summary}) — 🚚 FREE DELIVERY`, 1650, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg');
+      addToCart(`4-Candle Christmas Bundle (${summary}) — 🚚 FREE DELIVERY`, 1650, 'https://i.postimg.cc/wTvXVxpJ/image-326.jpg', null, 'bundle4');
     }
 
     function loadAndCleanCart() {
@@ -1235,20 +1256,65 @@
     let cart = [];
     loadAndCleanCart();
 
+    // Determine if an item is an individual 300g candle
+    function isSingleCandle(item) {
+      const n = (item.name || '').toLowerCase();
+      return item.price === 500 && n.includes('candle') && !n.includes('bundle');
+    }
+
+    // Count total individual candles in cart (quantity-aware)
+    function getSingleCandleCount() {
+      return cart.reduce((sum, item) => {
+        if (isSingleCandle(item)) return sum + item.quantity;
+        return sum;
+      }, 0);
+    }
+
+    // Check if cart already has an explicit bundle line
+    function hasExplicitBundle() {
+      return cart.some(item => (item.name || '').toLowerCase().includes('bundle'));
+    }
+
+    // Compute auto-bundle discount: 3 candles = save 150 EGP (from 1500 to 1350); 4 candles = save 350 EGP (from 2000 to 1650); 5+ = use 4-bundle per 4 + remainder single
+    function calculateAutoBundleDiscount() {
+      if (hasExplicitBundle()) return { discount: 0, bundleType: null, freeDelivery: false };
+      const count = getSingleCandleCount();
+      if (count === 3) {
+        return { discount: 150, bundleType: '3-Candle', freeDelivery: true };
+      } else if (count === 4) {
+        return { discount: 350, bundleType: '4-Candle', freeDelivery: true };
+      } else if (count === 5) {
+        // 4-bundle + 1 single = 1650 + 500 = 2150 (vs 2500) => discount 350
+        return { discount: 350, bundleType: '4-Candle', freeDelivery: true };
+      } else if (count === 6) {
+        // 3-bundle + 3-bundle = 2700 (vs 3000) => discount 300
+        return { discount: 300, bundleType: '3-Candle', freeDelivery: true };
+      } else if (count === 7) {
+        // 4-bundle + 3-bundle = 3000 (vs 3500) => discount 500
+        return { discount: 500, bundleType: '4+3 Bundle', freeDelivery: true };
+      } else if (count === 8) {
+        // 4-bundle + 4-bundle = 3300 (vs 4000) => discount 700
+        return { discount: 700, bundleType: '2×4-Candle', freeDelivery: true };
+      }
+      return { discount: 0, bundleType: null, freeDelivery: false };
+    }
+
     function updateCartUI() {
       const cartItemsDiv = document.getElementById('cart-items');
       const cartCount = document.getElementById('cart-count');
       const cartTotal = document.getElementById('cart-total-price');
-      
+      const noticeEl = document.getElementById('autoBundleNotice');
+      const noticeText = document.getElementById('autoBundleNoticeText');
+
       cartItemsDiv.innerHTML = '';
-      let total = 0;
+      let subtotal = 0;
       let count = 0;
 
       if (cart.length === 0) {
         cartItemsDiv.innerHTML = '<p style="color: var(--muted); text-align: center; margin-top: 20px;">Your cart is empty.</p>';
       } else {
         cart.forEach((item, index) => {
-          total += item.price * item.quantity;
+          subtotal += item.price * item.quantity;
           count += item.quantity;
           cartItemsDiv.innerHTML += `
             <div class="cart-item">
@@ -1269,12 +1335,24 @@
         });
       }
 
+      const auto = calculateAutoBundleDiscount();
+      const finalTotal = Math.max(0, subtotal - auto.discount);
+
       cartCount.innerText = count;
-      cartTotal.innerText = `${total.toFixed(0)} EGP`;
+      cartTotal.innerText = `${finalTotal.toFixed(0)} EGP`;
+
+      if (auto.bundleType) {
+        noticeEl.classList.add('show');
+        noticeText.innerHTML = `<strong>${auto.bundleType} Bundle automatically applied!</strong><br>You saved ${auto.discount} EGP + FREE delivery included.`;
+      } else {
+        noticeEl.classList.remove('show');
+        noticeText.textContent = '';
+      }
+
       localStorage.setItem('violetaCart', JSON.stringify(cart));
     }
 
-    function addToCart(name, price, image, gift) {
+    function addToCart(name, price, image, gift, type) {
       const existingItem = cart.find(item => item.name === name && (item.gift || null) === (gift || null));
       if (existingItem) {
         existingItem.quantity += 1;
@@ -1326,13 +1404,13 @@
       message += `━━━━━━━━━━━━━━━━━━\n\n`;
       message += `🛒 *ORDER DETAILS:*\n\n`;
 
-      let total = 0;
+      let subtotal = 0;
       let hasBundle = false;
       let orderNumber = 1;
 
       cart.forEach(item => {
         const lineTotal = item.price * item.quantity;
-        total += lineTotal;
+        subtotal += lineTotal;
         const lowerName = item.name.toLowerCase();
         if (lowerName.includes('bundle') || lowerName.includes('free delivery')) {
           hasBundle = true;
@@ -1349,11 +1427,20 @@
         orderNumber++;
       });
 
+      const auto = calculateAutoBundleDiscount();
+      const finalTotal = Math.max(0, subtotal - auto.discount);
+
+      if (auto.bundleType) {
+        message += `🎉 *Auto Bundle Applied:* ${auto.bundleType} Bundle\n`;
+        message += `   • Discount: -${auto.discount} EGP\n`;
+        message += `   • Delivery: FREE\n\n`;
+      }
+
       message += `━━━━━━━━━━━━━━━━━━\n`;
-      message += `💰 *TOTAL: ${total.toFixed(0)} EGP*\n`;
+      message += `💰 *TOTAL: ${finalTotal.toFixed(0)} EGP*\n`;
       message += `━━━━━━━━━━━━━━━━━━\n\n`;
 
-      if (hasBundle) {
+      if (hasBundle || auto.freeDelivery) {
         message += `🚚 *Delivery: FREE* (included with your bundle)\n\n`;
       } else {
         message += `🚚 *Delivery:* To be confirmed\n\n`;
