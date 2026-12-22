@@ -231,7 +231,6 @@
     .btn-review-cta:hover { background: var(--red); color: #fff; }
     
     .products { background: #fff5ef; padding-top: 64px; }
-    /* 6 candles layout: 3 on top, 3 below */
     .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
     .product-grid.single-highlight { grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content: center; }
@@ -545,7 +544,6 @@
             <button class="btn-ghost" onclick="showPage('contact')">Request a Quote</button>
           </div>
         </div>
-        <!-- UPDATED HOME HERO IMAGE -->
         <div class="hero-visual" aria-hidden="true" onclick="showPage('shop')">
           <span class="hero-sale-ribbon">Now 500 EGP</span>
           <span class="hero-snow-ornament">❄</span>
@@ -777,7 +775,7 @@
                 Buy 1 Diffuser → Get 1 FREE 300g Candle (Bundle)!
               </div>
 
-              <!-- DIFFUSER SCENT PICKER -->
+              <!-- DIFFUSER SCENT PICKER (TULIP REMOVED) -->
               <div class="scent-picker">
                 <span class="scent-picker-label">1. Choose Diffuser Scent:</span>
                 <div class="scent-options" id="diffuserScents">
@@ -801,14 +799,10 @@
                     <input type="radio" name="diffuserScent" value="Vanilla">
                     <span>Vanilla</span>
                   </label>
-                  <label class="scent-pill">
-                    <input type="radio" name="diffuserScent" value="Tulip">
-                    <span>Tulip</span>
-                  </label>
                 </div>
               </div>
 
-              <!-- FREE CANDLE PICKER -->
+              <!-- FREE CANDLE PICKER (TULIP KEPT HERE) -->
               <div class="scent-picker gift-picker">
                 <span class="scent-picker-label gift-label">2. Choose Your FREE Candle Scent:</span>
                 <div class="scent-options" id="freeCandleScents">
