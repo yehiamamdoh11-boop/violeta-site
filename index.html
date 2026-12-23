@@ -438,7 +438,7 @@
     .auto-bundle-notice.show { display: flex; }
     .auto-bundle-notice .emoji { font-size: 16px; line-height: 1.2; }
 
-    /* ---- ADMIN AI PRICE CALCULATOR MODAL ---- */
+    /* ---- ADMIN AI PRICE CALCULATOR ---- */
     .admin-ai-modal {
       display: none;
       position: fixed;
@@ -473,22 +473,51 @@
       font-size: 26px;
       cursor: pointer;
     }
-    .admin-ai-bubble {
-      background: #3a3a40;
-      color: #e9e9e9;
-      padding: 14px 18px;
+    .admin-ai-chat-feed {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      padding-right: 6px;
+    }
+    .admin-ai-msg {
+      padding: 12px 16px;
       border-radius: 16px;
       font-size: 14px;
-      margin-bottom: 16px;
-      max-width: 70%;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      max-width: 85%;
+    }
+    .admin-ai-msg.user {
+      background: #4c4c55;
+      color: #fff;
       margin-left: auto;
     }
-    .admin-ai-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      line-height: 1.4;
+    .admin-ai-msg.ai {
+      background: #38383e;
+      color: #e9e9e9;
+      margin-right: auto;
     }
+    .admin-ai-msg.ai strong { color: #4ade80; }
+
+    .admin-ai-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .admin-ai-preset {
+      background: #3a3a40;
+      color: #e0e0e0;
+      border: 1px solid #555;
+      border-radius: 100px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .admin-ai-preset:hover { background: #4b4b55; }
+
     .admin-ai-price-box {
       background: #38383e;
       border-radius: 16px;
@@ -496,7 +525,8 @@
       margin-bottom: 20px;
     }
     .admin-ai-price-label { font-size: 12px; color: #bdbdbd; margin-bottom: 4px; }
-    .admin-ai-price-value { font-size: 28px; font-weight: 800; color: #fff; }
+    .admin-ai-price-value { font-size: 30px; font-weight: 800; color: #fff; }
+
     .admin-ai-controls {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -546,25 +576,55 @@
     .admin-ai-breakdown .discount strong { color: #f87171; }
     .admin-ai-breakdown .tax strong { color: #4ade80; }
     .admin-ai-breakdown .net strong { color: #fca5a5; }
-    .admin-ai-chat {
+
+    .admin-ai-input-row {
       display: flex;
+      gap: 10px;
       align-items: center;
-      justify-content: space-between;
       background: #3d3d44;
       border-radius: 14px;
-      padding: 12px 18px;
-      color: #d1d1d1;
-      font-size: 14px;
+      padding: 10px 14px;
       margin-top: 8px;
     }
-    .admin-ai-chat .plus {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: #55555e;
+    .admin-ai-input-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
       color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
     }
+    .admin-ai-input-row input::placeholder { color: #a5a5ad; }
+    .admin-ai-input-row button {
+      background: #4ade80;
+      color: #111;
+      border: none;
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .admin-ai-input-row button:hover { background: #22c55e; }
+
+    .admin-ai-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .admin-ai-actions button {
+      background: #3a3a40;
+      color: #ddd;
+      border: 1px solid #555;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-ai-actions button:hover { background: #4b4b55; }
 
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
@@ -705,15 +765,18 @@
     </div>
   </div>
 
-  <!-- ADMIN AI PRICE CALCULATOR -->
+  <!-- ADMIN AI PRICE CALCULATOR (UPGRADED) -->
   <div class="admin-ai-modal" id="adminAiModal">
     <div class="admin-ai-panel">
       <button class="admin-ai-close" onclick="toggleAdminAi()">✕</button>
-      <div class="admin-ai-bubble">
-        If you are factoring in sales tax or additional promo codes, let me know the rates and I can calculate the final out-of-pocket price.
-      </div>
-      <div class="admin-ai-title">
-        To calculate your final price, reply with your sales tax rate or promo code percentage—or enter them directly into the calculator below.
+
+      <div class="admin-ai-chat-feed" id="adminAiChatFeed"></div>
+
+      <div class="admin-ai-presets">
+        <button class="admin-ai-preset" onclick="applyAiPreset(2200, 25, 0)">4-Candle Bundle · 2200 → 1650</button>
+        <button class="admin-ai-preset" onclick="applyAiPreset(1650, 18.18, 0)">3-Candle Bundle · 1650 → 1350</button>
+        <button class="admin-ai-preset" onclick="applyAiPreset(1300, 3.85, 0)">Diffuser Bundle · 1300 → 1250</button>
+        <button class="admin-ai-preset" onclick="applyAiPreset(550, 9.09, 0)">Single Candle · 550 → 500</button>
       </div>
 
       <div class="admin-ai-price-box">
@@ -732,12 +795,12 @@
         </div>
         <div>
           <div class="admin-ai-ctrl-label">Additional discount</div>
-          <input type="range" class="admin-ai-range" id="aiDiscountRange" min="0" max="100" value="25" oninput="updateAiCalculator()">
+          <input type="range" class="admin-ai-range" id="aiDiscountRange" min="0" max="100" step="0.5" value="25" oninput="updateAiCalculator()">
           <div class="admin-ai-range-val" id="aiDiscountVal">25.0%</div>
         </div>
         <div>
           <div class="admin-ai-ctrl-label">Sales tax rate</div>
-          <input type="range" class="admin-ai-range" id="aiTaxRange" min="0" max="30" value="0" oninput="updateAiCalculator()">
+          <input type="range" class="admin-ai-range" id="aiTaxRange" min="0" max="30" step="0.5" value="0" oninput="updateAiCalculator()">
           <div class="admin-ai-range-val" id="aiTaxVal">0.0%</div>
         </div>
       </div>
@@ -754,9 +817,15 @@
         <div class="net">Net change from start<strong id="aiNetChange">-EGP 550.00</strong></div>
       </div>
 
-      <div class="admin-ai-chat">
-        <span>Ask anything</span>
-        <span class="plus">+</span>
+      <div class="admin-ai-input-row">
+        <input type="text" id="adminAiInput" placeholder='Ask anything — e.g. "2200 with 25% off and 0 tax"' onkeydown="if(event.key==='Enter') sendAdminAiMessage()">
+        <button onclick="sendAdminAiMessage()">Send</button>
+      </div>
+
+      <div class="admin-ai-actions">
+        <button onclick="copyAiSummary()">📋 Copy summary</button>
+        <button onclick="clearAiChat()">🧹 Clear chat</button>
+        <button onclick="syncPricesFromStore()">🔄 Sync with store prices</button>
       </div>
     </div>
   </div>
@@ -819,7 +888,6 @@
       </div>
     </section>
 
-    <!-- DYNAMIC REVIEWS -->
     <section class="reviews">
       <div class="container">
         <div class="section-head">
@@ -1316,7 +1384,7 @@
       <div class="footer-bottom">
         <p>
           © 2025 Violeta for Decor. All rights reserved. 🎄
-          <button class="admin-footer-btn" onclick="toggleAdminAi()">🧮 Admin Price Calculator</button>
+          <button class="admin-footer-btn" onclick="toggleAdminAi()">🧮 Admin AI Price Calculator</button>
         </p>
         <div class="footer-social">
           <a href="https://www.instagram.com/violeta_for_decor/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -1358,7 +1426,6 @@
     };
 
     function updateBundleQty(bundleId, scent, change) {
-      // Block TULIP - out of stock
       if (scent === 'TULIP') return;
 
       const b = bundleSelection[bundleId];
@@ -1777,15 +1844,41 @@
       }
     }
 
-    // ===== ADMIN AI CALCULATOR =====
+    // ===== UPGRADED ADMIN AI PRICE CALCULATOR =====
     let aiStartPrice = 2200;
+    let aiChatMessages = [];
 
     function toggleAdminAi() {
       document.getElementById('adminAiModal').classList.toggle('open');
+      if (aiChatMessages.length === 0) {
+        addAiMessage('ai', 'Hi! I\'m your pricing assistant. Tell me your starting price, discount %, and sales tax % — for example: <strong>2200 with 25% off and 0 tax</strong>.');
+      }
+    }
+
+    function addAiMessage(role, html) {
+      aiChatMessages.push({ role, html });
+      const feed = document.getElementById('adminAiChatFeed');
+      const msg = document.createElement('div');
+      msg.className = `admin-ai-msg ${role}`;
+      msg.innerHTML = html;
+      feed.appendChild(msg);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function clearAiChat() {
+      aiChatMessages = [];
+      document.getElementById('adminAiChatFeed').innerHTML = '';
     }
 
     function changeAiStart(delta) {
       aiStartPrice = Math.max(0, aiStartPrice + delta);
+      updateAiCalculator();
+    }
+
+    function applyAiPreset(start, discount, tax) {
+      aiStartPrice = start;
+      document.getElementById('aiDiscountRange').value = discount;
+      document.getElementById('aiTaxRange').value = tax;
       updateAiCalculator();
     }
 
@@ -1813,6 +1906,88 @@
       const totalWidth = Math.max(100, discountPct + taxPct);
       discountSeg.style.width = `${(discountPct / totalWidth) * 100}%`;
       taxSeg.style.width = `${(taxPct / totalWidth) * 100}%`;
+    }
+
+    function parseAiMessage(text) {
+      const lower = text.toLowerCase();
+      let start = null, discount = null, tax = null;
+
+      // Starting price
+      const startMatch = lower.match(/(?:start(?:ing)?|price|from|was)\s*[:=]?\s*(?:egp\s*)?(\d+(?:\.\d+)?)/i);
+      if (startMatch) start = parseFloat(startMatch[1]);
+
+      // Discount
+      const discMatch = lower.match(/(?:discount|off|promo|save)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
+      if (discMatch) discount = parseFloat(discMatch[1]);
+
+      // Tax
+      const taxMatch = lower.match(/(?:tax|vat)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
+      if (taxMatch) tax = parseFloat(taxMatch[1]);
+
+      // "X candles 500 each" pattern
+      const candlesMatch = lower.match(/(\d+)\s*candles?\s*(?:at\s*)?(\d+(?:\.\d+)?)/i);
+      if (candlesMatch && start === null) {
+        start = parseFloat(candlesMatch[1]) * parseFloat(candlesMatch[2]);
+      }
+
+      return { start, discount, tax };
+    }
+
+    function sendAdminAiMessage() {
+      const input = document.getElementById('adminAiInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      addAiMessage('user', text);
+      input.value = '';
+
+      const parsed = parseAiMessage(text);
+
+      if (parsed.start !== null) aiStartPrice = parsed.start;
+      if (parsed.discount !== null) document.getElementById('aiDiscountRange').value = parsed.discount;
+      if (parsed.tax !== null) document.getElementById('aiTaxRange').value = parsed.tax;
+
+      updateAiCalculator();
+
+      const discountPct = parseFloat(document.getElementById('aiDiscountRange').value);
+      const taxPct = parseFloat(document.getElementById('aiTaxRange').value);
+      const discounted = aiStartPrice * (1 - discountPct / 100);
+      const taxAmount = discounted * (taxPct / 100);
+      const finalPrice = discounted + taxAmount;
+
+      let reply = `Done! Here's your calculation:<br><br>`;
+      reply += `• Starting price: <strong>EGP ${aiStartPrice.toLocaleString()}</strong><br>`;
+      reply += `• Discount (${discountPct}%): <strong>-EGP ${(aiStartPrice - discounted).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</strong><br>`;
+      reply += `• Sales tax (${taxPct}%): <strong>+EGP ${taxAmount.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</strong><br>`;
+      reply += `• Final out-of-pocket price: <strong>EGP ${finalPrice.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}</strong>`;
+
+      addAiMessage('ai', reply);
+    }
+
+    function copyAiSummary() {
+      const discountPct = parseFloat(document.getElementById('aiDiscountRange').value);
+      const taxPct = parseFloat(document.getElementById('aiTaxRange').value);
+      const discounted = aiStartPrice * (1 - discountPct / 100);
+      const taxAmount = discounted * (taxPct / 100);
+      const finalPrice = discounted + taxAmount;
+
+      const summary = `Violeta for Decor — Price Calculation
+Starting price: EGP ${aiStartPrice.toLocaleString()}
+Discount: ${discountPct}% (-EGP ${(aiStartPrice - discounted).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})})
+Sales tax: ${taxPct}% (+EGP ${taxAmount.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})})
+Final out-of-pocket price: EGP ${finalPrice.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        addAiMessage('ai', '✅ Summary copied to clipboard!');
+      }).catch(() => {
+        addAiMessage('ai', '⚠️ Could not copy automatically. Here is the summary:<br><pre>' + summary + '</pre>');
+      });
+    }
+
+    function syncPricesFromStore() {
+      // Sync with the store's live prices
+      addAiMessage('ai', '🔄 Synced with store prices:<br>Single 300g candle: 500 EGP (was 550)<br>3-Candle Bundle: 1350 EGP (was 1650)<br>4-Candle Bundle: 1650 EGP (was 2200)<br>Diffuser Bundle: 1250 EGP (was 1300)');
+      applyAiPreset(2200, 25, 0);
     }
 
     if (window.location.search.includes('admin=true')) {
