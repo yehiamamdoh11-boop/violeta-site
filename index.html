@@ -36,6 +36,9 @@
       --violet-soft: #fff5ef;
       --lavender: #f5d67b;
       --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --dark: #1b1b1f;
+      --dark-2: #26262c;
+      --dark-3: #33333b;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -175,6 +178,7 @@
     .bundle-picker-count { font-size: 13px; font-weight: 700; color: var(--red-dark); background: #fff; border: 1px solid var(--border); padding: 3px 10px; border-radius: 100px; }
     .bundle-picker-count.complete { background: var(--green-soft); color: var(--green-dark); border-color: #bbf7d0; }
     .bundle-picker-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+    .bundle-picker-row.out-of-stock { opacity: 0.55; background: #f7f7f7; }
     .bundle-picker-row:last-child { margin-bottom: 0; }
     .bundle-picker-scent { font-size: 13.5px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
     .bundle-picker-scent img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
@@ -237,9 +241,12 @@
 
     .product-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; }
     .product-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -16px rgba(127, 29, 29, 0.22); }
+    .product-card.out-of-stock { opacity: 0.7; }
+    .product-card.out-of-stock:hover { transform: none; box-shadow: none; }
     .product-thumb { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: var(--red-soft); position: relative; }
     .product-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .product-badge { position: absolute; top: 14px; left: 14px; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 11px; border-radius: 100px; box-shadow: 0 6px 16px rgba(22, 101, 52, 0.3); z-index: 2; }
+    .product-badge.out-of-stock-badge { background: #6b7280; box-shadow: none; }
     .product-body { padding: 20px 20px 24px; display: flex; flex-direction: column; flex: 1; }
     .product-tag { display: inline-block; align-self: flex-start; background: var(--red-soft); color: var(--red-dark); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 10px; }
     .product-card h3 { font-size: 19px; margin-bottom: 6px; }
@@ -251,6 +258,7 @@
     .btn-add { display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: #fff; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 100px; border: none; cursor: pointer; font-family: inherit; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
     .btn-add:hover { background: var(--red-dark); }
     .btn-add:active { transform: translateY(1px); }
+    .btn-add:disabled { background: #9ca3af; cursor: not-allowed; }
 
     /* ---- SCENT & FREE GIFT PICKERS ---- */
     .scent-picker { margin-bottom: 14px; }
@@ -279,6 +287,7 @@
     }
     .scent-pill:hover span { border-color: var(--green); color: var(--green-dark); }
     .scent-pill input:checked:hover + span { color: #fff; }
+    .scent-pill.disabled { pointer-events: none; opacity: 0.5; text-decoration: line-through; }
 
     .gift-picker .scent-pill input:checked + span {
       background: var(--red);
@@ -365,6 +374,21 @@
     .footer-social a:hover { background: var(--ig-gradient); color: #fff; }
     .footer-social svg { width: 17px; height: 17px; fill: currentColor; }
 
+    /* Admin button in footer (visible only with ?admin=true) */
+    .admin-footer-btn {
+      display: none;
+      background: var(--dark-2);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #444;
+      margin-left: 12px;
+    }
+    body.admin-mode .admin-footer-btn { display: inline-flex; align-items: center; gap: 6px; }
+
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     .modal.open { display: flex; }
     .modal-content { background: #fff; border-radius: var(--radius); padding: 36px; width: 100%; max-width: 480px; position: relative; animation: fadeIn 0.3s ease; }
@@ -414,6 +438,134 @@
     .auto-bundle-notice.show { display: flex; }
     .auto-bundle-notice .emoji { font-size: 16px; line-height: 1.2; }
 
+    /* ---- ADMIN AI PRICE CALCULATOR MODAL ---- */
+    .admin-ai-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-ai-modal.open { display: flex; }
+    .admin-ai-panel {
+      background: #2f2f33;
+      color: #f3f3f3;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 28px;
+      font-family: 'Inter', system-ui, sans-serif;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      border: 1px solid #444;
+      position: relative;
+    }
+    .admin-ai-close {
+      position: absolute;
+      top: 14px; right: 18px;
+      background: none;
+      border: none;
+      color: #ccc;
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .admin-ai-bubble {
+      background: #3a3a40;
+      color: #e9e9e9;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      max-width: 70%;
+      margin-left: auto;
+    }
+    .admin-ai-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .admin-ai-price-box {
+      background: #38383e;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .admin-ai-price-label { font-size: 12px; color: #bdbdbd; margin-bottom: 4px; }
+    .admin-ai-price-value { font-size: 28px; font-weight: 800; color: #fff; }
+    .admin-ai-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .admin-ai-ctrl-label { font-size: 12px; color: #bdbdbd; margin-bottom: 8px; }
+    .admin-ai-start-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #3a3a40;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .admin-ai-start-row button {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      background: #4a4a52;
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .admin-ai-range { width: 100%; }
+    .admin-ai-range-val { font-size: 14px; font-weight: 700; margin-top: 4px; text-align: right; }
+    .admin-ai-bar {
+      height: 8px;
+      border-radius: 6px;
+      background: #4a4a52;
+      overflow: hidden;
+      display: flex;
+      margin: 18px 0 14px;
+    }
+    .admin-ai-bar .discount-seg { background: #e5e7eb; }
+    .admin-ai-bar .tax-seg { background: #4ade80; }
+    .admin-ai-breakdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .admin-ai-breakdown > div { font-size: 11px; color: #bdbdbd; }
+    .admin-ai-breakdown strong { display: block; font-size: 15px; color: #fff; margin-top: 4px; }
+    .admin-ai-breakdown .discount strong { color: #f87171; }
+    .admin-ai-breakdown .tax strong { color: #4ade80; }
+    .admin-ai-breakdown .net strong { color: #fca5a5; }
+    .admin-ai-chat {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #3d3d44;
+      border-radius: 14px;
+      padding: 12px 18px;
+      color: #d1d1d1;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .admin-ai-chat .plus {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #55555e;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
       .hero p { margin-left: auto; margin-right: auto; }
@@ -425,6 +577,8 @@
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
       .bundle-card { grid-template-columns: 1fr; }
       .bundle-visual { min-height: 200px; }
+      .admin-ai-controls { grid-template-columns: 1fr; }
+      .admin-ai-breakdown { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 680px) {
       .header-inner { height: 64px; }
@@ -548,6 +702,62 @@
           Submit Review
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- ADMIN AI PRICE CALCULATOR -->
+  <div class="admin-ai-modal" id="adminAiModal">
+    <div class="admin-ai-panel">
+      <button class="admin-ai-close" onclick="toggleAdminAi()">✕</button>
+      <div class="admin-ai-bubble">
+        If you are factoring in sales tax or additional promo codes, let me know the rates and I can calculate the final out-of-pocket price.
+      </div>
+      <div class="admin-ai-title">
+        To calculate your final price, reply with your sales tax rate or promo code percentage—or enter them directly into the calculator below.
+      </div>
+
+      <div class="admin-ai-price-box">
+        <div class="admin-ai-price-label">Final out-of-pocket price</div>
+        <div class="admin-ai-price-value" id="aiFinalPrice">EGP 1,650.00</div>
+      </div>
+
+      <div class="admin-ai-controls">
+        <div>
+          <div class="admin-ai-ctrl-label">Starting price (EGP)</div>
+          <div class="admin-ai-start-row">
+            <button onclick="changeAiStart(-50)">−</button>
+            <span id="aiStartValue">EGP 2200</span>
+            <button onclick="changeAiStart(50)">+</button>
+          </div>
+        </div>
+        <div>
+          <div class="admin-ai-ctrl-label">Additional discount</div>
+          <input type="range" class="admin-ai-range" id="aiDiscountRange" min="0" max="100" value="25" oninput="updateAiCalculator()">
+          <div class="admin-ai-range-val" id="aiDiscountVal">25.0%</div>
+        </div>
+        <div>
+          <div class="admin-ai-ctrl-label">Sales tax rate</div>
+          <input type="range" class="admin-ai-range" id="aiTaxRange" min="0" max="30" value="0" oninput="updateAiCalculator()">
+          <div class="admin-ai-range-val" id="aiTaxVal">0.0%</div>
+        </div>
+      </div>
+
+      <div class="admin-ai-bar">
+        <div class="discount-seg" id="aiBarDiscount" style="width:75%"></div>
+        <div class="tax-seg" id="aiBarTax" style="width:0%"></div>
+      </div>
+
+      <div class="admin-ai-breakdown">
+        <div>Discounted price<strong id="aiDiscounted">EGP 1,650.00</strong></div>
+        <div class="discount">Discount (25%)<strong id="aiDiscountAmount">-EGP 550.00</strong></div>
+        <div class="tax">Sales tax (0%)<strong id="aiTaxAmount">+EGP 0.00</strong></div>
+        <div class="net">Net change from start<strong id="aiNetChange">-EGP 550.00</strong></div>
+      </div>
+
+      <div class="admin-ai-chat">
+        <span>Ask anything</span>
+        <span class="plus">+</span>
+      </div>
     </div>
   </div>
 
@@ -726,20 +936,20 @@
               </div>
             </div>
           </div>
-          <!-- TULIP -->
-          <div class="product-card">
+          <!-- TULIP - OUT OF STOCK -->
+          <div class="product-card out-of-stock">
             <div class="product-thumb">
-              <span class="product-badge">Christmas Sale · Save 50 EGP</span>
+              <span class="product-badge out-of-stock-badge">Out of Stock</span>
               <img src="https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png" alt="Tulip candle by Violeta for Decor">
             </div>
             <div class="product-body">
-              <span class="product-tag">New</span>
+              <span class="product-tag">Sold Out</span>
               <h3>TULIP</h3>
-              <p class="product-desc">Fresh, floral, and elegant. A beautiful floral scent inspired by tulip petals.</p>
+              <p class="product-desc">Fresh, floral, and elegant. A beautiful floral scent inspired by tulip petals. — Currently out of stock.</p>
               <div class="product-foot">
                 <div class="price">500 EGP <span class="was">550 EGP</span><small>300g · 45h burn</small></div>
-                <button class="btn-add" onclick="addToCart('Tulip Candle (300g)', 500, 'https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png')">
-                  Add to Cart
+                <button class="btn-add" disabled>
+                  Out of Stock
                 </button>
               </div>
             </div>
@@ -773,7 +983,7 @@
                 Buy 1 Diffuser → Get 1 FREE 300g Candle (Bundle)!
               </div>
 
-              <!-- DIFFUSER SCENT PICKER (TULIP REMOVED) -->
+              <!-- DIFFUSER SCENT PICKER -->
               <div class="scent-picker">
                 <span class="scent-picker-label">1. Choose Diffuser Scent:</span>
                 <div class="scent-options" id="diffuserScents">
@@ -800,7 +1010,7 @@
                 </div>
               </div>
 
-              <!-- FREE CANDLE PICKER (TULIP KEPT HERE) -->
+              <!-- FREE CANDLE PICKER - TULIP DISABLED -->
               <div class="scent-picker gift-picker">
                 <span class="scent-picker-label gift-label">2. Choose Your FREE Candle Scent:</span>
                 <div class="scent-options" id="freeCandleScents">
@@ -824,9 +1034,9 @@
                     <input type="radio" name="freeCandleScent" value="VANILLA">
                     <span>VANILLA</span>
                   </label>
-                  <label class="scent-pill">
-                    <input type="radio" name="freeCandleScent" value="TULIP">
-                    <span>TULIP</span>
+                  <label class="scent-pill disabled" title="Out of Stock">
+                    <input type="radio" name="freeCandleScent" value="TULIP" disabled>
+                    <span>TULIP (Out of Stock)</span>
                   </label>
                 </div>
               </div>
@@ -854,7 +1064,6 @@
                 <img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt="Jasmine candle">
                 <img src="https://i.postimg.cc/wTvXVxpJ/image-326.jpg" alt="Misk candle">
                 <img src="https://i.postimg.cc/gkxmrptj/image-312.jpg" alt="Vanilla candle">
-                <img src="https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png" alt="Tulip candle">
               </div>
             </div>
             <div class="bundle-body">
@@ -908,12 +1117,12 @@
                     <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'VANILLA', 1)">+</button>
                   </div>
                 </div>
-                <div class="bundle-picker-row">
-                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png" alt=""> TULIP</span>
+                <div class="bundle-picker-row out-of-stock">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png" alt=""> TULIP (Out of Stock)</span>
                   <div class="bundle-qty-ctrl">
-                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'TULIP', -1)" id="b3-TULIP-minus" disabled>−</button>
-                    <span class="bundle-qty-val" id="b3-TULIP-val">0</span>
-                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b3', 'TULIP', 1)">+</button>
+                    <button type="button" class="bundle-qty-btn" disabled>−</button>
+                    <span class="bundle-qty-val">0</span>
+                    <button type="button" class="bundle-qty-btn" disabled>+</button>
                   </div>
                 </div>
               </div>
@@ -944,7 +1153,6 @@
                 <img src="https://i.postimg.cc/mgQ8SVnk/image-278.jpg" alt="Jasmine candle">
                 <img src="https://i.postimg.cc/wTvXVxpJ/image-326.jpg" alt="Misk candle">
                 <img src="https://i.postimg.cc/gkxmrptj/image-312.jpg" alt="Vanilla candle">
-                <img src="https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png" alt="Tulip candle">
               </div>
             </div>
             <div class="bundle-body">
@@ -998,12 +1206,12 @@
                     <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'VANILLA', 1)">+</button>
                   </div>
                 </div>
-                <div class="bundle-picker-row">
-                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png" alt=""> TULIP</span>
+                <div class="bundle-picker-row out-of-stock">
+                  <span class="bundle-picker-scent"><img src="https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png" alt=""> TULIP (Out of Stock)</span>
                   <div class="bundle-qty-ctrl">
-                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'TULIP', -1)" id="b4-TULIP-minus" disabled>−</button>
-                    <span class="bundle-qty-val" id="b4-TULIP-val">0</span>
-                    <button type="button" class="bundle-qty-btn" onclick="updateBundleQty('b4', 'TULIP', 1)">+</button>
+                    <button type="button" class="bundle-qty-btn" disabled>−</button>
+                    <span class="bundle-qty-val">0</span>
+                    <button type="button" class="bundle-qty-btn" disabled>+</button>
                   </div>
                 </div>
               </div>
@@ -1106,7 +1314,10 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 Violeta for Decor. All rights reserved. 🎄</p>
+        <p>
+          © 2025 Violeta for Decor. All rights reserved. 🎄
+          <button class="admin-footer-btn" onclick="toggleAdminAi()">🧮 Admin Price Calculator</button>
+        </p>
         <div class="footer-social">
           <a href="https://www.instagram.com/violeta_for_decor/" target="_blank" rel="noopener" aria-label="Instagram">
             <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1zM12 6.9a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-8.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
@@ -1131,7 +1342,7 @@
       }
     ];
 
-    // Bundle selections state — includes VANILLA and TULIP (6 scents)
+    // Bundle selections state — TULIP removed/disabled (5 active scents)
     const bundleSelection = {
       b3: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, VANILLA: 0, TULIP: 0, max: 3 },
       b4: { OUD: 0, LAVENDER: 0, JASMINE: 0, MISK: 0, VANILLA: 0, TULIP: 0, max: 4 }
@@ -1147,6 +1358,9 @@
     };
 
     function updateBundleQty(bundleId, scent, change) {
+      // Block TULIP - out of stock
+      if (scent === 'TULIP') return;
+
       const b = bundleSelection[bundleId];
       const currentTotal = b.OUD + b.LAVENDER + b.JASMINE + b.MISK + b.VANILLA + b.TULIP;
 
@@ -1257,7 +1471,6 @@
       }, 0);
     }
 
-    // AUTO BUNDLE: works alongside manual bundles (no blocking)
     function calculateAutoBundleDiscount() {
       const count = getSingleCandleCount();
       if (count === 3) {
@@ -1346,6 +1559,11 @@
       const selectedFree = document.querySelector('input[name="freeCandleScent"]:checked');
       const scent = selectedScent ? selectedScent.value : 'Lavender';
       const freeScent = selectedFree ? selectedFree.value : 'OUD';
+
+      if (freeScent === 'TULIP') {
+        alert('Tulip is out of stock. Please choose another free candle scent.');
+        return;
+      }
 
       const bundleName = `Reed Diffuser Bundle — ${scent} Diffuser + FREE 300g ${freeScent} Candle (90% Natural Oils)`;
       addToCart(bundleName, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg');
@@ -1481,7 +1699,6 @@
       document.getElementById('reviewModal').classList.toggle('open');
     }
 
-    // ===== DYNAMIC REVIEWS (NO RELOAD) =====
     function renderReviews() {
       const reviewsGrid = document.getElementById('reviewsGrid');
       const savedReviews = JSON.parse(localStorage.getItem('violetaReviews')) || [];
@@ -1560,6 +1777,44 @@
       }
     }
 
+    // ===== ADMIN AI CALCULATOR =====
+    let aiStartPrice = 2200;
+
+    function toggleAdminAi() {
+      document.getElementById('adminAiModal').classList.toggle('open');
+    }
+
+    function changeAiStart(delta) {
+      aiStartPrice = Math.max(0, aiStartPrice + delta);
+      updateAiCalculator();
+    }
+
+    function updateAiCalculator() {
+      const discountPct = parseFloat(document.getElementById('aiDiscountRange').value);
+      const taxPct = parseFloat(document.getElementById('aiTaxRange').value);
+
+      const discounted = aiStartPrice * (1 - discountPct / 100);
+      const taxAmount = discounted * (taxPct / 100);
+      const finalPrice = discounted + taxAmount;
+      const discountAmount = aiStartPrice - discounted;
+      const netChange = finalPrice - aiStartPrice;
+
+      document.getElementById('aiStartValue').textContent = `EGP ${aiStartPrice.toLocaleString()}`;
+      document.getElementById('aiDiscountVal').textContent = discountPct.toFixed(1) + '%';
+      document.getElementById('aiTaxVal').textContent = taxPct.toFixed(1) + '%';
+      document.getElementById('aiFinalPrice').textContent = `EGP ${finalPrice.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}`;
+      document.getElementById('aiDiscounted').textContent = `EGP ${discounted.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}`;
+      document.getElementById('aiDiscountAmount').textContent = `-EGP ${Math.abs(discountAmount).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}`;
+      document.getElementById('aiTaxAmount').textContent = `+EGP ${taxAmount.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}`;
+      document.getElementById('aiNetChange').textContent = `${netChange >= 0 ? '+' : '-'}EGP ${Math.abs(netChange).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}`;
+
+      const discountSeg = document.getElementById('aiBarDiscount');
+      const taxSeg = document.getElementById('aiBarTax');
+      const totalWidth = Math.max(100, discountPct + taxPct);
+      discountSeg.style.width = `${(discountPct / totalWidth) * 100}%`;
+      taxSeg.style.width = `${(taxPct / totalWidth) * 100}%`;
+    }
+
     if (window.location.search.includes('admin=true')) {
       document.body.classList.add('admin-mode');
     }
@@ -1623,6 +1878,7 @@
       createSnow();
       refreshBundleUI('b3');
       refreshBundleUI('b4');
+      updateAiCalculator();
     });
   </script>
 </body>
