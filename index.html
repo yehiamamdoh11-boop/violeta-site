@@ -260,6 +260,34 @@
     .btn-add:active { transform: translateY(1px); }
     .btn-add:disabled { background: #9ca3af; cursor: not-allowed; }
 
+    /* ---- DIFFUSER 2-PHOTO GALLERY ---- */
+    .diffuser-gallery { position: relative; }
+    .diffuser-main-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
+    .diffuser-thumbs {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 3;
+    }
+    .diffuser-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      background: #fff;
+      transition: transform 0.15s, border-color 0.15s;
+      opacity: 0.85;
+    }
+    .diffuser-thumb:hover { transform: translateY(-2px); opacity: 1; }
+    .diffuser-thumb.active { border-color: var(--gold-light); opacity: 1; }
+    .diffuser-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     /* ---- SCENT & FREE GIFT PICKERS ---- */
     .scent-picker { margin-bottom: 14px; }
     .scent-picker-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green-dark); margin-bottom: 8px; }
@@ -765,7 +793,7 @@
     </div>
   </div>
 
-  <!-- ADMIN AI PRICE CALCULATOR (UPGRADED) -->
+  <!-- ADMIN AI PRICE CALCULATOR -->
   <div class="admin-ai-modal" id="adminAiModal">
     <div class="admin-ai-panel">
       <button class="admin-ai-close" onclick="toggleAdminAi()">✕</button>
@@ -775,7 +803,7 @@
       <div class="admin-ai-presets">
         <button class="admin-ai-preset" onclick="applyAiPreset(2200, 25, 0)">4-Candle Bundle · 2200 → 1650</button>
         <button class="admin-ai-preset" onclick="applyAiPreset(1650, 18.18, 0)">3-Candle Bundle · 1650 → 1350</button>
-        <button class="admin-ai-preset" onclick="applyAiPreset(1300, 3.85, 0)">Diffuser Bundle · 1300 → 1250</button>
+        <button class="admin-ai-preset" onclick="applyAiPreset(1300, 3.85, 0)">100ml Diffuser Bundle · 1300 → 1250</button>
         <button class="admin-ai-preset" onclick="applyAiPreset(550, 9.09, 0)">Single Candle · 550 → 500</button>
       </div>
 
@@ -1037,14 +1065,22 @@
 
         <div class="product-grid single-highlight">
           <div class="product-card">
-            <div class="product-thumb">
+            <div class="product-thumb diffuser-gallery">
               <span class="product-badge">Christmas Sale · Save 50 EGP</span>
-              <img src="https://i.postimg.cc/QNKpF8cY/image-405.jpg" alt="Reed Diffuser by Violeta for Decor">
+              <img id="diffuserMainImg" class="diffuser-main-img" src="https://i.postimg.cc/QNKpF8cY/image-405.jpg" alt="100ml Reed Diffuser by Violeta for Decor">
+              <div class="diffuser-thumbs">
+                <div class="diffuser-thumb active" onclick="switchDiffuserImg(0, this)">
+                  <img src="https://i.postimg.cc/QNKpF8cY/image-405.jpg" alt="Reed diffuser photo 1">
+                </div>
+                <div class="diffuser-thumb" onclick="switchDiffuserImg(1, this)">
+                  <img src="https://i.postimg.cc/G27Q6Tsy/Whats-App-Image-2026-12-22-at-02-22-14-(1).jpg" alt="Reed diffuser photo 2">
+                </div>
+              </div>
             </div>
             <div class="product-body">
               <span class="product-tag">New Arrival</span>
-              <h3>REED DIFFUSER</h3>
-              <p class="product-desc">Elegant, flame-free fragrance for any room. Made with natural essential oils and a stylish reed bottle.</p>
+              <h3>REED DIFFUSER — 100ml</h3>
+              <p class="product-desc">Elegant, flame-free fragrance for any room. 100ml bottle made with natural essential oils and a stylish reed diffuser.</p>
 
               <div class="free-gift-banner">
                 <svg viewBox="0 0 24 24"><path d="M20 12v10H4V12h16zm2-5H2v5h20V7zm-10 0v15h-2V7h2zm4.5-4.5c1.5 0 2.5 1 2.5 2.5 0 1.5-1.5 2.5-3.5 2.5h-2V7.5C13.5 5.5 14.5 4 16.5 4zM7.5 4C9.5 4 10.5 5.5 10.5 7.5V10h-2C6.5 10 5 9 5 7.5 5 6 6 4.5 7.5 4.5z"/></svg>
@@ -1110,7 +1146,7 @@
               </div>
 
               <div class="product-foot">
-                <div class="price">1250 EGP <span class="was">1300 EGP</span><small>Diffuser + FREE 300g Candle Bundle</small></div>
+                <div class="price">1250 EGP <span class="was">1300 EGP</span><small>100ml Diffuser + FREE 300g Candle Bundle</small></div>
                 <button class="btn-add" onclick="addDiffuserToCart()">
                   Add Bundle + Free Candle
                 </button>
@@ -1425,6 +1461,24 @@
       'TULIP': 'https://i.postimg.cc/GhnSqg5T/violeta-tulip-candle.png'
     };
 
+    const DIFFUSER_IMAGES = [
+      'https://i.postimg.cc/QNKpF8cY/image-405.jpg',
+      'https://i.postimg.cc/G27Q6Tsy/Whats-App-Image-2026-12-22-at-02-22-14-(1).jpg'
+    ];
+
+    function switchDiffuserImg(index, thumbEl) {
+      const mainImg = document.getElementById('diffuserMainImg');
+      if (mainImg) {
+        mainImg.style.opacity = '0.4';
+        setTimeout(() => {
+          mainImg.src = DIFFUSER_IMAGES[index];
+          mainImg.style.opacity = '1';
+        }, 120);
+      }
+      document.querySelectorAll('.diffuser-thumb').forEach(t => t.classList.remove('active'));
+      if (thumbEl) thumbEl.classList.add('active');
+    }
+
     function updateBundleQty(bundleId, scent, change) {
       if (scent === 'TULIP') return;
 
@@ -1632,8 +1686,8 @@
         return;
       }
 
-      const bundleName = `Reed Diffuser Bundle — ${scent} Diffuser + FREE 300g ${freeScent} Candle (90% Natural Oils)`;
-      addToCart(bundleName, 1250, 'https://i.postimg.cc/QNKpF8cY/image-405.jpg');
+      const bundleName = `Reed Diffuser Bundle (100ml) — ${scent} Diffuser + FREE 300g ${freeScent} Candle (90% Natural Oils)`;
+      addToCart(bundleName, 1250, DIFFUSER_IMAGES[0]);
     }
 
     function changeQty(index, change) {
@@ -1912,19 +1966,15 @@
       const lower = text.toLowerCase();
       let start = null, discount = null, tax = null;
 
-      // Starting price
       const startMatch = lower.match(/(?:start(?:ing)?|price|from|was)\s*[:=]?\s*(?:egp\s*)?(\d+(?:\.\d+)?)/i);
       if (startMatch) start = parseFloat(startMatch[1]);
 
-      // Discount
       const discMatch = lower.match(/(?:discount|off|promo|save)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
       if (discMatch) discount = parseFloat(discMatch[1]);
 
-      // Tax
       const taxMatch = lower.match(/(?:tax|vat)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
       if (taxMatch) tax = parseFloat(taxMatch[1]);
 
-      // "X candles 500 each" pattern
       const candlesMatch = lower.match(/(\d+)\s*candles?\s*(?:at\s*)?(\d+(?:\.\d+)?)/i);
       if (candlesMatch && start === null) {
         start = parseFloat(candlesMatch[1]) * parseFloat(candlesMatch[2]);
@@ -1985,8 +2035,7 @@ Final out-of-pocket price: EGP ${finalPrice.toLocaleString(undefined,{minimumFra
     }
 
     function syncPricesFromStore() {
-      // Sync with the store's live prices
-      addAiMessage('ai', '🔄 Synced with store prices:<br>Single 300g candle: 500 EGP (was 550)<br>3-Candle Bundle: 1350 EGP (was 1650)<br>4-Candle Bundle: 1650 EGP (was 2200)<br>Diffuser Bundle: 1250 EGP (was 1300)');
+      addAiMessage('ai', '🔄 Synced with store prices:<br>Single 300g candle: 500 EGP (was 550)<br>3-Candle Bundle: 1350 EGP (was 1650)<br>4-Candle Bundle: 1650 EGP (was 2200)<br>100ml Diffuser Bundle: 1250 EGP (was 1300)');
       applyAiPreset(2200, 25, 0);
     }
 
